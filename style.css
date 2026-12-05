@@ -501,12 +501,25 @@ section {
 
 .article-grid {
     display: grid !important;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
-    gap: 2rem !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 24px !important;
     max-width: 1200px;
     margin: 0 auto;
     width: 100%;
 }
+
+@media (max-width: 900px) {
+    .article-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .article-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
 
 
 .article-card {

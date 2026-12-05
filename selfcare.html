@@ -3,20 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Self Care & Support - Gentle Priority</title>
+    <title>Self Care & Support — Gentle Priority</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .page-title {
+            text-align: center;
+            color: #2e7d32;
+            font-size: 2rem;
+            margin: 2rem 0;
+        }
+        .content-section {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            padding: 0 5%;
+        }
+        .content-section h3 {
+            font-size: 1.6rem;
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+        .content-section h4 {
+            font-size: 1.2rem;
+            color: #4caf50;
+            margin: 1.5rem 0 0.8rem;
+        }
+        .content-section p {
+            font-size: 1rem;
+            color: #4a6b5c;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        .content-section ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .content-section li {
+            color: #4a6b5c;
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+        .gentle-note {
+            background: #e8f5e9;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #4caf50;
+            margin-top: 2rem;
+            font-style: italic;
+            color: #2e7d32;
+        }
+        footer {
+            background: var(--light-green);
+            padding: 2rem 5%;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .social-links {
+            margin-top: 1rem;
+        }
+        .social-link {
+            display: inline-block;
+            margin: 0 0.5rem;
+            color: var(--dark-green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .social-link:hover {
+            color: var(--primary);
+        }
+        .article-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+        .mini-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-green);
+            box-shadow: 0 2px 8px rgba(46, 125, 50, 0.05);
+            transition: transform 0.2s ease;
+        }
+        .mini-card:hover {
+            transform: translateY(-4px);
+        }
+        .mini-card h5 {
+            color: #2e7d32;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .mini-card p {
+            font-size: 0.9rem;
+            color: #6a9478;
+            margin-bottom: 0.8rem;
+        }
+        .mini-card a {
+            color: #4caf50;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        .mini-card a:hover {
+            color: #2e7d32;
+        }
+    </style>
 </head>
 <body>
-<div class="category-content">
-
     <header class="header">
         <div class="nav-container">
             <a href="index.html" class="logo-link">
-              
-                    <span class="menu-icon">☰</span>
+                <div class="logo">
                     <h1>GENTLE<br>PRIORITY</h1>
                 </div>
             </a>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="index.html#articles">Articles</a>
+                <a href="support-wall.html">Support Wall</a>
+                <a href="donate.html">Donate</a>
+            </nav>
             <div class="header-buttons">
                 <a href="index.html" class="btn btn-outline">Back</a>
             </div>
@@ -24,14 +129,37 @@
     </header>
 
     <div class="breadcrumb">
-        <a href="index.html">Home</a> <span>/</span> <a href="index.html">Priority</a> <span>/</span> <span class="current">Self Care / Support</span>
+        <a href="index.html">Home</a> <span>/</span> <span class="current">Self Care & Support</span>
     </div>
 
-    <h2 class="page-title">🌿 SELF CARE / SUPPORT</h2>
+    <h1 class="page-title">🌿 Self Care & Support</h1>
 
-    <div class="content-section">
+    <main class="content-section">
         <h3>Self Care Isn't Selfish</h3>
-        <p>Taking care of yourself is one of the most important things you can do. You can't pour from an empty cup — take care of yourself first.</p>
+        <p>Taking care of yourself is one of the most important things you can do. You can't pour from an empty cup — taking care of yourself first helps you show up better for yourself and the people you care about.</p>
+
+        <div class="article-cards-grid">
+            <div class="mini-card">
+                <h5>🌱 What Is Self-Care?</h5>
+                <p>More than just face masks and bubble baths — it's how you care for yourself every day.</p>
+                <a href="selfcare-what-is.html">Read More →</a>
+            </div>
+            <div class="mini-card">
+                <h5>💪 Physical Self-Care</h5>
+                <p>Sleep, food, movement — small daily choices that keep your body strong and rested.</p>
+                <a href="selfcare-physical.html">Read More →</a>
+            </div>
+            <div class="mini-card">
+                <h5>💙 Emotional Self-Care</h5>
+                <p>Allowing your feelings, setting boundaries, and being kind to yourself.</p>
+                <a href="selfcare-emotional.html">Read More →</a>
+            </div>
+            <div class="mini-card">
+                <h5>🧠 Mental Self-Care</h5>
+                <p>Calming your mind, protecting your peace, and giving your thoughts a gentle rest.</p>
+                <a href="selfcare-mental.html">Read More →</a>
+            </div>
+        </div>
         
         <h4>Daily Self-Care Ideas:</h4>
         <ul>
@@ -51,17 +179,28 @@
             <li>🙏 Remind them: "You don't have to go through this alone"</li>
         </ul>
 
-        <p class="gentle-note">Self-care is how you take your power back. Be kind to yourself today. ✨</p>
-    </div>
+        <div class="gentle-note">
+            <p>✨ Self-care is how you take your power back. Be kind to yourself today — you deserve it.</p>
+        </div>
+    </main>
 
     <footer>
         <p class="footer-title">Gentle Priority</p>
-        <p class="footer-name">© Angelo StaLucia</p>
+        <p class="footer-name">© Angelo StaLucia. All rights reserved.</p>
         <div class="social-links">
             <a href="https://facebook.com/yourprofile" target="_blank" class="social-link">📘 Facebook</a>
             <a href="https://instagram.com/yourprofile" target="_blank" class="social-link">📷 Instagram</a>
-        </div>
+        </div
     </footer>
-</div>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (menuToggle && navLinks) {
+            menuToggle.onclick = function() {
+                navLinks.classList.toggle('active');
+            };
+        }
+    </script>
 </body>
 </html>

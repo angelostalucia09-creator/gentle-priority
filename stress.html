@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stress - Gentle Priority</title>
+    <title>Stress — Gentle Priority</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        .content-section {
-            max-width: 800px;
-            margin: 0 auto 4rem;
-            padding: 0 5%;
+        .page-title {
+            text-align: center;
+            color: #2e7d32;
+            font-size: 2rem;
+            margin: 2rem 0;
         }
         .content-section h3 {
             font-size: 1.6rem;
@@ -45,16 +46,32 @@
             font-style: italic;
             color: #2e7d32;
         }
+        footer {
+            background: var(--light-green);
+            padding: 2rem 5%;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .social-links {
+            margin-top: 1rem;
+        }
+        .social-link {
+            display: inline-block;
+            margin: 0 0.5rem;
+            color: var(--dark-green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .social-link:hover {
+            color: var(--primary);
+        }
     </style>
 </head>
 <body>
-<div class="category-content">
-
     <header class="header">
         <div class="nav-container">
             <a href="index.html" class="logo-link">
-          
-                    
+                <div class="logo">
                     <h1>GENTLE<br>PRIORITY</h1>
                 </div>
             </a>
@@ -65,45 +82,58 @@
     </header>
 
     <div class="breadcrumb">
-        <a href="index.html">Home</a> <span>/</span> <a href="index.html">Priority</a> <span>/</span> <span class="current">Stress</span>
+        <a href="index.html">Home</a> <span>/</span> <span class="current">Stress</span>
     </div>
 
-    <h2 class="page-title">🌿 STRESS</h2>
+    <h1 class="page-title">🌿 Understanding Stress</h1>
 
-    <div class="content-section">
-        <h3>Understanding Stress</h3>
-        <p>Stress is a natural human response to challenges and demands. When you feel threatened or under pressure, your body releases stress hormones that prepare you to face the situation.</p>
+    <main class="content-section">
+        <h3>What Is Stress?</h3>
+        <p><strong>Stress</strong> is a natural human response to challenges and demands. When you feel threatened or under pressure, your body releases stress hormones like cortisol and adrenaline that prepare you to face the situation. In small amounts, stress can even be helpful — it keeps you alert and focused.</p>
         
         <h4>Common Signs of Stress:</h4>
         <ul>
-            <li>Feeling overwhelmed or constantly worried</li>
-            <li>Difficulty concentrating</li>
-            <li>Sleep problems</li>
-            <li>Physical tension or headaches</li>
-            <li>Changes in appetite</li>
+            <li>Feeling overwhelmed, anxious, or constantly worried</li>
+            <li>Difficulty concentrating or making decisions</li>
+            <li>Trouble falling asleep or staying asleep</li>
+            <li>Physical tension — headaches, tight shoulders, or muscle aches</li>
+            <li>Changes in appetite — eating more or less than usual</li>
+            <li>Feeling irritable, easily frustrated, or short-tempered</li>
         </ul>
 
         <h4>Healthy Ways to Manage Stress:</h4>
         <ul>
-            <li>🌱 Take deep breaths — try the 4-7-8 breathing technique</li>
-            <li>🚶 Move your body — even a short walk helps</li>
-            <li>📝 Write down what's bothering you</li>
-            <li>🛌 Get enough rest</li>
-            <li>💬 Talk to someone you trust</li>
-            <li>🎨 Make time for things you enjoy</li>
+            <li>🌱 <strong>Breathe deeply</strong> — try the 4-7-8 technique: inhale for 4, hold for 7, exhale for 8</li>
+            <li>🚶 <strong>Move your body</strong> — even a 10-minute walk outside makes a difference</li>
+            <li>📝 <strong>Write it down</strong> — getting your thoughts on paper can lighten the load</li>
+            <li>🛌 <strong>Rest</strong> — your body and mind need recovery time</li>
+            <li>💬 <strong>Talk to someone</strong> — sharing what you feel with someone you trust helps</li>
+            <li>🎨 <strong>Do something you enjoy</strong> — hobbies aren't "wasting time," they're recharging</li>
+            <li>⏰ <strong>Set boundaries</strong> — it's okay to say no and protect your time</li>
         </ul>
 
-        <p class="gentle-note">Remember: It's okay to take a break. Your worth isn't measured by how much you accomplish each day. 💚</p>
-    </div>
+        <div class="gentle-note">
+            <p>🌿 Remember: It's okay to take a break. Your worth isn't measured by how much you accomplish each day. Rest is part of the process, not a failure. 💚</p>
+        </div>
+    </main>
 
     <footer>
         <p class="footer-title">Gentle Priority</p>
-        <p class="footer-name">© Angelo StaLucia</p>
+        <p class="footer-name">© Angelo StaLucia. All rights reserved.</p>
         <div class="social-links">
             <a href="https://facebook.com/yourprofile" target="_blank" class="social-link">📘 Facebook</a>
             <a href="https://instagram.com/yourprofile" target="_blank" class="social-link">📷 Instagram</a>
         </div>
     </footer>
-</div>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (menuToggle && navLinks) {
+            menuToggle.onclick = function() {
+                navLinks.classList.toggle('active');
+            };
+        }
+    </script>
 </body>
 </html>

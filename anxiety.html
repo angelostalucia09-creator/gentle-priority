@@ -3,19 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anxiety - Gentle Priority</title>
+    <title>Anxiety — Gentle Priority</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .page-title {
+            text-align: center;
+            color: #2e7d32;
+            font-size: 2rem;
+            margin: 2rem 0;
+        }
+        .content-section {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            padding: 0 5%;
+        }
+        .content-section h3 {
+            font-size: 1.6rem;
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+        .content-section h4 {
+            font-size: 1.2rem;
+            color: #4caf50;
+            margin: 1.5rem 0 0.8rem;
+        }
+        .content-section p {
+            font-size: 1rem;
+            color: #4a6b5c;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        .content-section ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .content-section li {
+            color: #4a6b5c;
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+        .gentle-note {
+            background: #e8f5e9;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #4caf50;
+            margin-top: 2rem;
+            font-style: italic;
+            color: #2e7d32;
+        }
+        footer {
+            background: var(--light-green);
+            padding: 2rem 5%;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .social-links {
+            margin-top: 1rem;
+        }
+        .social-link {
+            display: inline-block;
+            margin: 0 0.5rem;
+            color: var(--dark-green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .social-link:hover {
+            color: var(--primary);
+        }
+    </style>
 </head>
 <body>
-<div class="category-content">
-
     <header class="header">
         <div class="nav-container">
-        
-                    <span class="menu-icon">☰</span>
+            <a href="index.html" class="logo-link">
+                <div class="logo">
                     <h1>GENTLE<br>PRIORITY</h1>
                 </div>
             </a>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="index.html#articles">Articles</a>
+                <a href="support-wall.html">Support Wall</a>
+                <a href="donate.html">Donate</a>
+            </nav>
             <div class="header-buttons">
                 <a href="index.html" class="btn btn-outline">Back</a>
             </div>
@@ -23,44 +94,57 @@
     </header>
 
     <div class="breadcrumb">
-        <a href="index.html">Home</a> <span>/</span> <a href="index.html">Priority</a> <span>/</span> <span class="current">Anxiety</span>
+        <a href="index.html">Home</a> <span>/</span> <span class="current">Anxiety</span>
     </div>
 
-    <h2 class="page-title">🌞 ANXIETY</h2>
+    <h1 class="page-title">🌞 Understanding Anxiety</h1>
 
-    <div class="content-section">
-        <h3>Understanding Anxiety</h3>
-        <p>Anxiety is more than just feeling worried. It's when that feeling doesn't go away and starts affecting your daily life. Remember — having anxiety doesn't mean something is wrong with you; it just means your nervous system is working a little too hard.</p>
+    <main class="content-section">
+        <h3>What Is Anxiety?</h3>
+        <p><strong>Anxiety</strong> is more than just feeling worried. It's when that feeling doesn't go away and starts affecting your daily life — how you think, feel, and act. Remember: having anxiety doesn't mean something is wrong with you. It just means your nervous system is working a little too hard right now.</p>
         
         <h4>What Helps in the Moment:</h4>
         <ul>
-            <li>👀 Look around and name 5 things you can see</li>
-            <li>✋ Name 4 things you can touch</li>
-            <li>👂 Name 3 things you can hear</li>
-            <li>👃 Name 2 things you can smell</li>
-            <li>👅 Name 1 thing you can taste</li>
+            <li>👀 Look around and name <strong>5 things you can see</strong></li>
+            <li>✋ Name <strong>4 things you can touch</strong></li>
+            <li>👂 Name <strong>3 things you can hear</strong></li>
+            <li>👃 Name <strong>2 things you can smell</strong></li>
+            <li>👅 Name <strong>1 thing you can taste</strong></li>
         </ul>
+        <p><em>This is called the 5-4-3-2-1 grounding technique — it brings you back to the present moment.</em></p>
 
-        <h4>Daily Practices:</h4>
+        <h4>Daily Practices That Help:</h4>
         <ul>
             <li>☀️ Start your day with one deep breath and a gentle affirmation</li>
-            <li>📱 Limit time on social media if it makes you feel worse</li>
-            <li>🌙 Create a calming bedtime routine</li>
-            <li>💧 Stay hydrated — it really helps!</li>
+            <li>📱 Limit time on social media if it makes you feel more anxious</li>
+            <li>🌙 Create a calming bedtime routine — rest really does help</li>
+            <li>💧 Stay hydrated — dehydration can make anxiety feel worse</li>
+            <li>🚶 Step outside for fresh air when things feel too much</li>
             <li>🧘 Be patient with yourself — healing takes time</li>
         </ul>
 
-        <p class="gentle-note">You are not your anxiety. You are the one experiencing it, and you are stronger than you know. 💙</p>
-    </div>
+        <div class="gentle-note">
+            <p>💙 You are not your anxiety. You are the one experiencing it, and you are stronger than you know. Taking it one moment at a time is enough.</p>
+        </div>
+    </main>
 
     <footer>
         <p class="footer-title">Gentle Priority</p>
-        <p class="footer-name">© Angelo StaLucia</p>
+        <p class="footer-name">© Angelo StaLucia. All rights reserved.</p>
         <div class="social-links">
             <a href="https://facebook.com/yourprofile" target="_blank" class="social-link">📘 Facebook</a>
             <a href="https://instagram.com/yourprofile" target="_blank" class="social-link">📷 Instagram</a>
         </div>
     </footer>
-</div>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (menuToggle && navLinks) {
+            menuToggle.onclick = function() {
+                navLinks.classList.toggle('active');
+            };
+        }
+    </script>
 </body>
 </html>

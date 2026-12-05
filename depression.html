@@ -3,20 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Depression - Gentle Priority</title>
+    <title>Depression — Gentle Priority</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .page-title {
+            text-align: center;
+            color: #2e7d32;
+            font-size: 2rem;
+            margin: 2rem 0;
+        }
+        .content-section {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            padding: 0 5%;
+        }
+        .content-section h3 {
+            font-size: 1.6rem;
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+        .content-section h4 {
+            font-size: 1.2rem;
+            color: #4caf50;
+            margin: 1.5rem 0 0.8rem;
+        }
+        .content-section p {
+            font-size: 1rem;
+            color: #4a6b5c;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        .content-section ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .content-section li {
+            color: #4a6b5c;
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+        .gentle-note {
+            background: #e8f5e9;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #4caf50;
+            margin-top: 2rem;
+            font-style: italic;
+            color: #2e7d32;
+        }
+        footer {
+            background: var(--light-green);
+            padding: 2rem 5%;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .social-links {
+            margin-top: 1rem;
+        }
+        .social-link {
+            display: inline-block;
+            margin: 0 0.5rem;
+            color: var(--dark-green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .social-link:hover {
+            color: var(--primary);
+        }
+    </style>
 </head>
 <body>
-<div class="category-content">
-
     <header class="header">
         <div class="nav-container">
             <a href="index.html" class="logo-link">
-
-                    <span class="menu-icon">☰</span>
+                <div class="logo">
                     <h1>GENTLE<br>PRIORITY</h1>
                 </div>
             </a>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="index.html#articles">Articles</a>
+                <a href="support-wall.html">Support Wall</a>
+                <a href="donate.html">Donate</a>
+            </nav>
             <div class="header-buttons">
                 <a href="index.html" class="btn btn-outline">Back</a>
             </div>
@@ -24,43 +94,54 @@
     </header>
 
     <div class="breadcrumb">
-        <a href="index.html">Home</a> <span>/</span> <a href="index.html">Priority</a> <span>/</span> <span class="current">Depression</span>
+        <a href="index.html">Home</a> <span>/</span> <span class="current">Depression</span>
     </div>
 
-    <h2 class="page-title">🌷 DEPRESSION</h2>
+    <h1 class="page-title">🌷 Understanding Depression</h1>
 
-    <div class="content-section">
+    <main class="content-section">
         <h3>You Are Not Alone</h3>
-        <p>Depression is more than sadness. It can feel like carrying a heavy weight that no one else sees. But please remember — feeling this way doesn't mean you're broken. It means you've been strong for too long, and it's okay to rest.</p>
+        <p><strong>Depression</strong> is more than just feeling sad. It can feel like carrying a heavy weight that no one else sees — like moving through water where everything feels slower and harder. But please remember: feeling this way doesn't mean you're broken. It means you've been strong for too long, and it's okay to rest.</p>
         
         <h4>Small Steps Are Still Progress:</h4>
         <ul>
-            <li>☀️ Open the curtains and let some light in</li>
-            <li>💧 Drink a glass of water</li>
-            <li>🛏️ If you can't get out of bed, that's okay too</li>
-            <li>🍎 Eat something — even just a little</li>
+            <li>☀️ Open the curtains and let some light in — natural light helps your mood</li>
+            <li>💧 Drink a glass of water — it's a tiny act of kindness to your body</li>
+            <li>🛏️ If you can't get out of bed, that's okay too — rest is not laziness</li>
+            <li>🍎 Eat something — even just a bite of fruit counts</li>
             <li>📞 Reach out to one person — you don't have to explain, just say "I'm having a hard day"</li>
         </ul>
 
         <h4>Important Reminders:</h4>
         <ul>
-            <li>🌅 Your feelings are temporary — this will pass</li>
-            <li>💪 You don't have to fight it — it's okay to feel it</li>
-            <li>🆘 It's okay to ask for professional help — that takes courage</li>
-            <li>💚 You matter. Your life has value. The world needs you</li>
+            <li>🌅 Your feelings are temporary — this will pass, even if it doesn't feel like it right now</li>
+            <li>💪 You don't have to fight it — it's okay to feel it, and it's okay to ask for help</li>
+            <li>🆘 Professional help is brave — talking to a doctor or counselor changes lives</li>
+            <li>💚 You matter. Your life has value. The world needs you, exactly as you are</li>
         </ul>
 
-        <p class="gentle-note">Even the darkest night ends and the sun rises again. Tomorrow is a fresh start. 🕊️</p>
-    </div>
+        <div class="gentle-note">
+            <p>🕊️ Even the darkest night ends and the sun rises again. Tomorrow is a fresh start, and you don't have to face it alone.</p>
+        </div>
+    </main>
 
     <footer>
         <p class="footer-title">Gentle Priority</p>
-        <p class="footer-name">© Angelo StaLucia</p>
+        <p class="footer-name">© Angelo StaLucia. All rights reserved.</p>
         <div class="social-links">
             <a href="https://facebook.com/yourprofile" target="_blank" class="social-link">📘 Facebook</a>
             <a href="https://instagram.com/yourprofile" target="_blank" class="social-link">📷 Instagram</a>
         </div>
     </footer>
-</div>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (menuToggle && navLinks) {
+            menuToggle.onclick = function() {
+                navLinks.classList.toggle('active');
+            };
+        }
+    </script>
 </body>
 </html>

@@ -1448,3 +1448,61 @@ footer {
     color: var(--dark-green);
     font-weight: 600;
 }
+
+   GENTLE INTERACTIVE EXPERIENCE
+
+
+/* Fade-in on load */
+.article-body p,
+.article-body h2,
+.article-body h3 {
+    animation: fadeIn 0.8s ease-in-out forwards;
+    opacity: 0;
+}
+.article-body h2 { animation-delay: 0.1s; }
+.article-body h3 { animation-delay: 0.15s; }
+.article-body p { animation-delay: 0.2s; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Soft hover glow on paragraphs */
+.article-body p {
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+.article-body p:hover {
+    background-color: rgba(76, 175, 80, 0.06);
+    transform: translateY(-2px);
+}
+
+/* Smooth underline on headings */
+.article-body h2 {
+    transition: all 0.3s ease;
+    position: relative;
+}
+.article-body h2::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.4s ease;
+}
+.article-body h2:hover::after {
+    width: 100%;
+}
+
+/* Gentle scale on bold text */
+.article-body strong {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+.article-body strong:hover {
+    transform: scale(1.03);
+}

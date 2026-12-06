@@ -1385,3 +1385,66 @@ footer {
     .post-form-card,
     .feedback-section form { padding: 1.5rem; }
 }
+/* ===== ARTICLE BODY — CLEAN DESIGN ===== */
+.article-body {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.article-body h2 {
+    color: var(--dark-green);
+    font-size: 1.5rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-green);
+}
+
+.article-body p {
+    margin-bottom: 1.2rem;
+    color: #424242;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* Remove bullet lists completely — use paragraphs instead */
+.article-body ul,
+.article-body ol,
+.article-page ul,
+.article-page ol,
+.article-full ul,
+.article-full ol {
+    list-style: none !important;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    margin: 1rem 0;
+}
+
+.article-body li,
+.article-page li,
+.article-full li {
+    display: block;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--border-green);
+    color: #424242;
+    line-height: 1.7;
+    margin-left: 0 !important;
+}
+
+.article-body li:last-child,
+.article-page li:last-child,
+.article-full li:last-child {
+    border-bottom: none;
+}
+
+/* Remove any emoji/icon before headings */
+.article-body h2::before,
+.article-body h3::before {
+    content: '' !important;
+    display: none !important;
+}
+
+.article-body strong {
+    color: var(--dark-green);
+    font-weight: 600;
+}

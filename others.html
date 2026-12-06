@@ -3,17 +3,229 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Others - Gentle Priority</title>
+    <meta name="description" content="Other Important Topics — Grief, loneliness, boundaries, and more">
+    <title>Other Important Topics — Gentle Priority</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .topic-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.8rem;
+            margin: 1.5rem 0;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--primary);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: var(--light-green);
+            border-radius: 50%;
+            opacity: 0.3;
+            transform: translateX(30px) translateY(-30px);
+            transition: all 0.4s ease;
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+            border-left-color: var(--dark-green);
+        }
+        
+        .topic-card:hover::before {
+            transform: translateX(20px) translateY(-20px) scale(1.2);
+        }
+        
+        .topic-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .topic-title {
+            font-size: 1.25rem;
+            color: var(--dark-green);
+            margin-bottom: 0.8rem;
+        }
+        
+        .topic-text {
+            color: #424242;
+            line-height: 1.8;
+        }
+        
+        .hero-section {
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        
+        .hero-tag {
+            display: inline-block;
+            background: var(--light-green);
+            color: var(--dark-green);
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-green);
+            font-style: italic;
+        }
+        
+        .gentle-note {
+            background: linear-gradient(135deg, var(--light-green), var(--soft-green));
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .gentle-note p {
+            font-size: 1.1rem;
+            color: var(--dark-green);
+            line-height: 1.8;
+        }
+        
+        .citation {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #757575;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-green);
+        }
+        
+        .topic-card {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .topic-card:nth-child(1) { animation-delay: 0.1s; }
+        .topic-card:nth-child(2) { animation-delay: 0.15s; }
+        .topic-card:nth-child(3) { animation-delay: 0.2s; }
+        .topic-card:nth-child(4) { animation-delay: 0.25s; }
+        .topic-card:nth-child(5) { animation-delay: 0.3s; }
+        .topic-card:nth-child(6) { animation-delay: 0.35s; }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
 <body>
-
     <header class="header">
         <div class="nav-container">
-            <a href="index.html" class="logo-link">
-              
-                    <span class="menu-icon">☰</span>
-                    <h1>GENTLE<br>PRIORITY</h1>
-                </div>
-            </a>
-            <div class="
+            <div class="logo">
+                <img src="538cc417-fbbb-4e00-9d2b-f706cf3ad00c.jpg" alt="Gentle Priority Logo" class="logo-img">
+                <h1>GENTLE<br>PRIORITY</h1>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="index.html#articles" class="active">Articles</a>
+                <a href="support-wall.html">Support Wall</a>
+                <a href="financial-aid.html">Get Support</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero-section">
+        <span class="hero-tag">🌿 MORE TOPICS</span>
+        <h1>Other Important Topics</h1>
+        <p class="hero-subtitle">Every journey is unique — here is more gentle guidance 💚</p>
+    </div>
+
+    <main class="article-page">
+        <div class="article-body" style="max-width: 720px; margin: 0 auto; padding: 0 1.5rem;">
+            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 3rem; color: var(--text-green);">
+                Mental health is vast and deeply personal. Here are other experiences and topics that matter, too.
+            </p>
+
+            <!-- Grief -->
+            <div class="topic-card">
+                <div class="topic-icon">🕊️</div>
+                <h3 class="topic-title">Understanding Grief</h3>
+                <p class="topic-text">Grief is the natural response to loss — and it looks different for everyone. It can feel like sadness, anger, emptiness, or even numbness. There is no "right" way to grieve. Be gentle with yourself; healing takes time, and your feelings are valid.</p>
+            </div>
+
+            <!-- Loneliness -->
+            <div class="topic-card">
+                <div class="topic-icon">🌙</div>
+                <h3 class="topic-title">When You Feel Lonely</h3>
+                <p class="topic-text">Loneliness doesn't always mean being alone. It can feel like a quiet ache even in a crowd. Remember: feeling lonely doesn't mean you are unlovable. Reach out to someone, nurture small connections, and be your own gentle friend until things feel lighter.</p>
+            </div>
+
+            <!-- Setting Boundaries -->
+            <div class="topic-card">
+                <div class="topic-icon">🛡️</div>
+                <h3 class="topic-title">The Power of Boundaries</h3>
+                <p class="topic-text">Setting boundaries isn't selfish — it's how you protect your peace. It means knowing your limits and honoring them. Saying "no" creates space for the things that truly matter to you. Your energy is precious — guard it kindly but firmly.</p>
+            </div>
+
+            <!-- Self-Esteem -->
+            <div class="topic-card">
+                <div class="topic-icon">✨</div>
+                <h3 class="topic-title">Nurturing Self-Worth</h3>
+                <p class="topic-text">Your value doesn't come from what you achieve or how others see you. It is inherent — simply because you exist. Be as kind to yourself as you would be to someone you love. You are enough, exactly as you are.</p>
+            </div>
+
+            <!-- Change & Uncertainty -->
+            <div class="topic-card">
+                <div class="topic-icon">🍃</div>
+                <h3 class="topic-title">Navigating Change</h3>
+                <p class="topic-text">Life is always shifting, and that can feel unsettling. Uncertainty is uncomfortable, but it's also where growth happens. Take things one day at a time. You don't have to have it all figured out — you just need to keep going, gently.</p>
+            </div>
+
+            <!-- Seeking Help -->
+            <div class="topic-card">
+                <div class="topic-icon">🤝</div>
+                <h3 class="topic-title">It's Okay to Ask for Help</h3>
+                <p class="topic-text">Reaching out for support is one of the bravest things you can do. Whether it's talking to someone you trust or speaking with a professional — asking for help means you care about yourself. You don't have to carry it all alone.</p>
+            </div>
+
+            <!-- Gentle Note -->
+            <div class="gentle-note">
+                <p>💚 <strong>Remember:</strong> Your mental health journey is unique. There is no timeline for healing, and no "one size fits all." Be patient, be kind, and keep showing up for yourself — you are doing wonderfully.</p>
+            </div>
+
+            <p class="citation">Sources: World Health Organization, National Alliance on Mental Illness, Mental Health Foundation</p>
+        </div>
+
+        <div class="article-nav" style="text-align: center; margin: 3rem 0;">
+            <a href="index.html#articles" class="btn btn-outline">← Back to Articles</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <p class="footer-title">GENTLE PRIORITY</p>
+                <p>A safe space for your mental health journey. 💚</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Gentle Priority. For informational purposes only — not a substitute for professional mental health care.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

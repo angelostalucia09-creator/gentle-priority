@@ -3,8 +3,151 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="10 Daily Habits to Improve Your Mental Health — small steps every day">
     <title>10 Daily Habits to Improve Your Mental Health — Gentle Priority</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== HABIT CARDS CREATIVE STYLING ===== */
+        .habit-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.8rem;
+            margin: 1.5rem 0;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--primary);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .habit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: var(--light-green);
+            border-radius: 50%;
+            opacity: 0.3;
+            transform: translateX(30px) translateY(-30px);
+            transition: all 0.4s ease;
+        }
+        
+        .habit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+            border-left-color: var(--dark-green);
+        }
+        
+        .habit-card:hover::before {
+            transform: translateX(20px) translateY(-20px) scale(1.2);
+        }
+        
+        .habit-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--dark-green));
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-right: 0.8rem;
+            flex-shrink: 0;
+        }
+        
+        .habit-title {
+            display: flex;
+            align-items: center;
+            font-size: 1.25rem;
+            color: var(--dark-green);
+            margin-bottom: 0.8rem;
+        }
+        
+        .habit-text {
+            color: #424242;
+            line-height: 1.8;
+            padding-left: 58px;
+        }
+        
+        .hero-section {
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        
+        .hero-tag {
+            display: inline-block;
+            background: var(--light-green);
+            color: var(--dark-green);
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-green);
+            font-style: italic;
+        }
+        
+        .gentle-note {
+            background: linear-gradient(135deg, var(--light-green), var(--soft-green));
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .gentle-note p {
+            font-size: 1.1rem;
+            color: var(--dark-green);
+            line-height: 1.8;
+        }
+        
+        .citation {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #757575;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-green);
+        }
+        
+        /* Fade-in animation */
+        .habit-card {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .habit-card:nth-child(1) { animation-delay: 0.1s; }
+        .habit-card:nth-child(2) { animation-delay: 0.15s; }
+        .habit-card:nth-child(3) { animation-delay: 0.2s; }
+        .habit-card:nth-child(4) { animation-delay: 0.25s; }
+        .habit-card:nth-child(5) { animation-delay: 0.3s; }
+        .habit-card:nth-child(6) { animation-delay: 0.35s; }
+        .habit-card:nth-child(7) { animation-delay: 0.4s; }
+        .habit-card:nth-child(8) { animation-delay: 0.45s; }
+        .habit-card:nth-child(9) { animation-delay: 0.5s; }
+        .habit-card:nth-child(10) { animation-delay: 0.55s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -12,68 +155,103 @@
     <header class="header">
         <div class="nav-container">
             <div class="logo">
-                <img src= alt="Mental Health Habits" class="article-hero-img" Gentle Priority Logo" class="logo-img">
+                <img src="538cc417-fbbb-4e00-9d2b-f706cf3ad00c.jpg" alt="Gentle Priority Logo" class="logo-img">
                 <h1>GENTLE<br>PRIORITY</h1>
             </div>
             <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
             <nav class="nav-links" id="navLinks">
                 <a href="index.html">Home</a>
                 <a href="index.html#articles" class="active">Articles</a>
-                <a href="index.html#contact">Contact</a>
+                <a href="support-wall.html">Support Wall</a>
+                <a href="financial-aid.html">Get Support</a>
             </nav>
-            <div class="header-buttons">
-                <a href="index.html#articles" class="btn btn-outline">← Back</a>
-            </div>
         </div>
     </header>
 
-    <!-- Main Article -->
-    <main class="content-section article-page">
-        <div class="article-header">
-            <span class="article-tag">WELLNESS</span>
-            <h1>10 Daily Habits to Improve Your Mental Health</h1>
-            <p class="article-meta">Small steps every day can make a huge difference 💚</p>
-            <img src=c:\Users\ay\Desktop\Angelo\mentalhealth.jpg alt="Mental Health Habits" class="article-hero-img">
-        </div>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <span class="hero-tag">🌿 WELLNESS</span>
+        <h1>10 Daily Habits to Improve Your Mental Health</h1>
+        <p class="hero-subtitle">Small steps every day can make a huge difference 💚</p>
+    </div>
 
-        <div class="article-body">
-            <p>Improving your mental health doesn't always require big changes. Small, consistent habits practiced every day can build a strong foundation for emotional well-being. Here are 10 simple habits you can start today:</p>
+    <!-- Main Content -->
+    <main class="article-page">
+        <div class="article-body" style="max-width: 720px; margin: 0 auto; padding: 0 1.5rem;">
+            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 3rem; color: var(--text-green);">
+                Improving your mental health doesn't always require big changes. Small, consistent habits practiced every day can build a strong foundation for emotional well-being. Here are 10 simple habits you can start today:
+            </p>
 
-            <h2>🌿 1. Start Your Day with a Deep Breath</h2>
-            <p>Instead of jumping straight out of bed and reaching for your phone, take just one minute to breathe deeply. Inhale slowly for 4 seconds, hold for 4, and exhale for 6. This simple practice calms your nervous system and sets a peaceful tone for the rest of your day.</p>
+            <!-- Habit 1 -->
+            <div class="habit-card">
+                <h3 class="habit-title"><span class="habit-number">1</span> Start Your Day with a Deep Breath</h3>
+                <p class="habit-text">Instead of jumping straight out of bed and reaching for your phone, take just one minute to breathe deeply. Inhale slowly for 4 seconds, hold for 4, and exhale for 6. This simple practice calms your nervous system and sets a peaceful tone for the rest of your day.</p>
+            </div>
 
-            <h2>☀️ 2. Get Some Morning Light</h2>
-            <p>Natural light helps regulate your body clock and improves your mood. Even 10 minutes of sunlight in the morning can boost your vitamin D levels and help you feel more awake and positive throughout the day.</p>
+            <!-- Habit 2 -->
+            <div class="habit-card">
+                <h3 class="habit-title"><span class="habit-number">2</span> Get Some Morning Light</h3>
+                <p class="habit-text">Natural light helps regulate your body clock and improves your mood. Even 10 minutes of sunlight in the morning can boost your vitamin D levels and help you feel more awake and positive throughout the day.</p>
+            </div>
 
-            <h2>💧 3. Stay Hydrated and Nourished</h2>
-            <p>What you eat and drink affects how you feel. Dehydration can cause fatigue and irritability, while balanced meals keep your blood sugar steady. Try to drink at least 8 glasses of water and eat foods that make you feel energized — not sluggish.</p>
+            <!-- Habit 3 -->
+            <div class="habit-card">
+                <h3 class="habit-title"><span class="habit-number">3</span> Stay Hydrated and Nourished</h3>
+                <p class="habit-text">What you eat and drink affects how you feel. Dehydration can cause fatigue and irritability, while balanced meals keep your blood sugar steady. Try to drink at least 8 glasses of water and eat foods that make you feel energized — not sluggish.</p>
+            </div>
 
-            <h2>🚶 4. Move Your Body — Gently</h2>
-            <p>You don't need intense workouts. A 15-minute walk, some stretching, or dancing to your favorite song releases endorphins — your brain's natural mood lifters. Movement helps release tension and clears your mind.</p>
+            <!-- Habit 4 -->
+            <div class="habit-card">
+                <h3 class="habit-title"><span class="habit-number">4</span> Move Your Body — Gently</h3>
+                <p class="habit-text">You don't need intense workouts. A 15-minute walk, some stretching, or dancing to your favorite song releases endorphins — your brain's natural mood lifters. Movement helps release tension and clears your mind.</p>
+            </div>
 
-            <h2>📝 5. Write Down One Thing You're Grateful For</h2>
-            <p>Gratitude shifts your focus from what's missing to what matters. It doesn't have to be something big — a warm cup of tea, a kind message, or a good night's sleep. Writing it down helps your brain notice more positives over time.</p>
+            <!-- Habit 5 -->
+            <div class="habit-card">
+                <h3 class="habit-title"><span class="habit-number">5</span> Write Down One Thing You're Grateful For</h3>
+                <p class="habit-text">Gratitude shifts your focus from what's missing to what matters. It doesn't have to be something big — a warm cup of tea, a kind message, or a good night's sleep. Writing it down helps your brain notice more positives over time.</p>
+            </div>
 
-            <h2>⏰ 6. Set Boundaries with Your Time</h2>
-            <p>It's okay to say no. Protecting your time and energy isn't selfish — it's necessary. Schedule moments for rest just like you would schedule a meeting. Rest is productive; it helps you recharge so you can show up fully.</p>
+            <!-- Habit 6 -->
+            <div class="habit-card">
+                <h3 class="habit-title"><span class="habit-number">6</span> Set Boundaries with Your Time</h3>
+                <p class="habit-text">It's okay to say no. Protecting your time and energy isn't selfish — it's necessary. Schedule moments for rest just like you would schedule a meeting. Rest is productive; it helps you recharge so you can show up fully.</p>
+            </div>
 
-            <h2>💬 7. Connect with Someone You Care About</h2>
-            <p>We are social beings — even introverts. A short text, a phone call, or a quick chat can lift your spirits. Feeling seen and heard is one of the most powerful protectors of mental health.</p>
+            <!-- Habit 7 -->
+            <div class="habit-card">
+                <h3 class="habit-title"><span class="habit-number">7</span> Connect with Someone You Care About</h3>
+                <p class="habit-text">We are social beings — even introverts. A short text, a phone call, or a quick chat can lift your spirits. Feeling seen and heard is one of the most powerful protectors of mental health.</p>
+            </div>
 
-            <h2>📵 8. Take Breaks from Screens</h2>
-            <p>Constant notifications and scrolling can drain your energy. Try setting aside phone-free times — especially before bed and right after waking up. Give your eyes and your mind a break from the digital world.</p>
+            <!-- Habit 8 -->
+            <div class="habit-card">
+                <h3 class="habit-title"><span class="habit-number">8</span> Take Breaks from Screens</h3>
+                <p class="habit-text">Constant notifications and scrolling can drain your energy. Try setting aside phone-free times — especially before bed and right after waking up. Give your eyes and your mind a break from the digital world.</p>
+            </div>
 
-            <h2>🌙 9. Prioritize Restful Sleep</h2>
-            <p>Sleep is when your mind and body heal. Try to keep a consistent sleep schedule and create a calming bedtime routine — dim lights, no screens, and a quiet environment. Your mood tomorrow depends on how well you rest tonight.</p>
+            <!-- Habit 9 -->
+            <div class="habit-card">
+                <h3 class="habit-title"><span class="habit-number">9</span> Prioritize Restful Sleep</h3>
+                <p class="habit-text">Sleep is when your mind and body heal. Try to keep a consistent sleep schedule and create a calming bedtime routine — dim lights, no screens, and a quiet environment. Your mood tomorrow depends on how well you rest tonight.</p>
+            </div>
 
-            <h2>💛 10. Be Kind to Yourself</h2>
-            <p>You are doing the best you can. Treat yourself with the same kindness you would offer a dear friend. If you have a difficult day, acknowledge it, be gentle with yourself, and remember — tomorrow is a fresh start.</p>
+            <!-- Habit 10 -->
+            <div class="habit-card">
+                <h3 class="habit-title"><span class="habit-number">10</span> Be Kind to Yourself</h3>
+                <p class="habit-text">You are doing the best you can. Treat yourself with the same kindness you would offer a dear friend. If you have a difficult day, acknowledge it, be gentle with yourself, and remember — tomorrow is a fresh start.</p>
+            </div>
 
+            <!-- Gentle Note -->
             <div class="gentle-note">
-                <p>💚 Remember: You don't have to do all 10 things at once. Pick one or two that feel easiest to start with. Small progress is still progress. Be patient with yourself — you're worth the effort.</p>
+                <p>💚 <strong>Remember:</strong> You don't have to do all 10 things at once. Pick one or two that feel easiest to start with. Small progress is still progress. Be patient with yourself — you're worth the effort.</p>
             </div>
 
             <p class="citation">Sources: World Health Organization, Mental Health Foundation, Mayo Clinic</p>
+        </div>
+
+        <div class="article-nav" style="text-align: center; margin: 3rem 0;">
+            <a href="index.html#articles" class="btn btn-outline">← Back to Articles</a>
         </div>
     </main>
 
@@ -83,12 +261,6 @@
             <div class="footer-brand">
                 <p class="footer-title">GENTLE PRIORITY</p>
                 <p>A safe space for your mental health journey. 💚</p>
-            </div>
-            <div class="footer-links">
-                <h4>Quick Links</h4>
-                <a href="index.html">Home</a>
-                <a href="index.html#articles">Articles</a>
-                <a href="index.html#contact">Contact</a>
             </div>
         </div>
         <div class="footer-bottom">

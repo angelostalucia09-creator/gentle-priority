@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Log & Journal — Gentle Priority</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .mood-log-container {
+            max-width: 720px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .log-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+        }
+
+        .log-card h2 {
+            color: var(--dark-green);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .date-display {
+            text-align: center;
+            color: var(--text-green);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .mood-selector {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .mood-option {
+            flex: 1;
+            min-width: 70px;
+            text-align: center;
+            padding: 1rem 0.5rem;
+            border: 2px solid var(--border-green);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .mood-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .mood-option.selected {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .mood-emoji {
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .mood-label {
+            font-size: 0.85rem;
+        }
+
+        .journal-prompt {
+            background: var(--light-green);
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .prompt-text {
+            font-weight: 500;
+            color: var(--dark-green);
+            margin-bottom: 0.5rem;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            border: 2px solid var(--border-green);
+            border-radius: 10px;
+            padding: 1rem;
+            font-size: 1rem;
+            line-height: 1.6;
+            resize: vertical;
+            font-family: inherit;
+            margin-bottom: 1rem;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .save-btn:hover {
+            background: var(--dark-green);
+        }
+
+        .entries-section h3 {
+            color: var(--dark-green);
+            margin-bottom: 1rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-green);
+        }
+
+        .entry-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .entry-date {
+            font-size: 0.9rem;
+            color: var(--text-green);
+        }
+
+        .entry-mood {
+            font-size: 1.5rem;
+        }
+
+        .entry-text {
+            color: #424242;
+            line-height: 1.6;
+        }
+
+        .delete-entry {
+            background: none;
+            border: none;
+            color: #e57373;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 0.2rem 0.5rem;
+        }
+
+        .no-entries {
+            text-align: center;
+            color: var(--text-green);
+            font-style: italic;
+            padding: 2rem;
+        }
+
+        .success-message {
+            text-align: center;
+            color: var(--dark-green);
+            background: var(--light-green);
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="538cc417-fbbb-4e00-9d2b-f706cf3ad00c.jpg" alt="Gentle Priority Logo" class="logo-img">
+                <h1>GENTLE<br>PRIORITY</h1>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="index.html#articles">Articles</a>
+                <a href="saved.html">My Saved</a>
+                <a href="mood-log.html" class="active">Mood Log</a>
+                <a href="support-wall.html">Support Wall</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="mood-log-container">
+        <div class="log-card">
+            <h2>🌿 Today's Mood & Journal</h2>
+            <p class="date-display" id="currentDate"></p>
+
+            <!-- Mood Picker -->
+            <p style="text-align:center; color: var(--text-green); margin-bottom: 1rem;">How are you feeling right now?</p>
+            <div class="mood-selector">
+                <div class="mood-option" data-mood="calm" data-emoji="😌">
+                    <div class="mood-emoji">😌</div>
+                    <div class="mood-label">Calm</div>
+                </div>
+                <div class="mood-option" data-mood="happy" data-emoji="😊">
+                    <div class="mood-emoji">😊</div>
+                    <div class="mood-label">Good</div>
+                </div>
+                <div class="mood-option" data-mood="tired" data-emoji="😔">
+                    <div class="mood-emoji">😔</div>
+                    <div class="mood-label">Tired</div>
+                </div>
+                <div class="mood-option" data-mood="anxious" data-emoji="😰">
+                    <div class="mood-emoji">😰</div>
+                    <div class="mood-label">Anxious</div>
+                </div>
+                <div class="mood-option" data-mood="overwhelmed" data-emoji="😣">
+                    <div class="mood-emoji">😣</div>
+                    <div class="mood-label">Overwhelmed</div>
+                </div>
+                <div class="mood-option" data-mood="sad" data-emoji="😢">
+                    <div class="mood-emoji">😢</div>
+                    <div class="mood-label">Sad</div>
+                </div>
+            </div>
+
+            <!-- Journal Prompt -->
+            <div class="journal-prompt">
+                <p class="prompt-text">💚 Today's Prompt:</p>
+                <p id="dailyPrompt">What's one small thing that brought you peace or joy today?</p>
+            </div>
+
+            <textarea id="journalInput" placeholder="Type your thoughts here — there's no right or wrong. Just write whatever feels right for you today... 💚"></textarea>
+
+            <button class="save-btn" onclick="saveEntry()">💾 Save Today's Entry</button>
+            <div class="success-message" id="successMsg">✓ Saved! Be proud of yourself for showing up today 💚</div>
+        </div>
+
+        <!-- Past Entries -->
+        <div class="entries-section">
+            <h3>📂 Your Recent Entries</h3>
+            <div id="entriesList">
+                <!-- Entries load here automatically -->
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 3rem 0;">
+            <a href="index.html" class="btn btn-outline">← Back to Home</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <p class="footer-title">GENTLE PRIORITY</p>
+                <p>A safe space for your mental health journey. 💚</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Gentle Priority — Your entries are saved only on your own device, not online.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== SET TODAY'S DATE =====
+        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', dateOptions);
+
+        // ===== DAILY JOURNAL PROMPTS =====
+        const prompts = [
+            "What's one small thing that brought you peace or joy today?",
+            "What do I need most right now — rest, connection, or kindness to myself?",
+            "Name one thing I'm grateful for today, no matter how small.",
+            "What would I tell a friend who feels the way I feel today?",
+            "What helped me get through a hard day today?",
+            "If today had a gentle message for me, what would it be?",
+            "What's one thing I can do tomorrow to be kind to myself?"
+        ];
+        const todayIndex = new Date().getDay();
+        document.getElementById('dailyPrompt').textContent = prompts[todayIndex];
+
+        // ===== MOOD SELECTION =====
+        let selectedMood = null;
+        let selectedEmoji = null;
+        const moodOptions = document.querySelectorAll('.mood-option');
+        
+        moodOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                moodOptions.forEach(o => o.classList.remove('selected'));
+                option.classList.add('selected');
+                selectedMood = option.dataset.mood;
+                selectedEmoji = option.dataset.emoji;
+            });
+        });
+
+        // ===== SAVE ENTRY =====
+        function saveEntry() {
+            const text = document.getElementById('journalInput').value.trim();
+            
+            if (!selectedMood) {
+                alert('Please pick a mood first 💚');
+                return;
+            }
+            if (!text) {
+                alert('Please write something — even just one sentence is okay 💚');
+                return;
+            }
+
+            const entry = {
+                date: new Date().toLocaleDateString('en-US', dateOptions),
+                timestamp: new Date().toISOString(),
+                mood: selectedMood,
+                emoji: selectedEmoji,
+                text: text
+            };
+
+            // Get existing entries and add new one
+            let entries = JSON.parse(localStorage.getItem('moodEntries') || '[]');
+            entries.unshift(entry); // newest at top
+            localStorage.setItem('moodEntries', JSON.stringify(entries));
+
+            // Show success and clear form
+            document.getElementById('successMsg').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('successMsg').style.display = 'none';
+            }, 3000);
+
+            document.getElementById('journalInput').value = '';
+            moodOptions.forEach(o => o.classList.remove('selected'));
+            selectedMood = null;
+
+            loadEntries();
+        }
+
+        // ===== LOAD SAVED ENTRIES =====
+        function loadEntries() {
+            const entries = JSON.parse(localStorage.getItem('moodEntries') || '[]');
+            const list = document.getElementById('entriesList');
+
+            if (entries.length === 0) {
+                list.innerHTML = '<p class="no-entries">You haven\'t written anything yet. 💜<br>Your first entry will appear here — take your time, there\'s no rush.</p>';
+                return;
+            }
+
+            list.innerHTML = entries.map((entry, index) => `
+                <div class="entry-card">
+                    <div class="entry-header">
+                        <span class="entry-date">${entry.date}</span>
+                        <span class="entry-mood">${entry.emoji}</span>
+                        <button class="delete-entry" onclick="deleteEntry(${index})">×</button>
+                    </div>
+                    <p class="entry-text">${entry.text}</p>
+                </div>
+            `).join('');
+        }
+
+        // ===== DELETE ENTRY =====
+        function deleteEntry(index) {
+            if (confirm('Delete this entry? This cannot be undone.')) {
+                let entries = JSON.parse(localStorage.getItem('moodEntries') || '[]');
+                entries.splice(index, 1);
+                localStorage.setItem('moodEntries', JSON.stringify(entries));
+                loadEntries();
+            }
+        }
+
+        // Load on page open
+        loadEntries();
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

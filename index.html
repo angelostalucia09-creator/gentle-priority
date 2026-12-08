@@ -589,7 +589,7 @@ document.addEventListener('click', function(e) {
 </script>
 
 <script>
-// ===== MOOD CHECK-IN — SHOWS FIRST, FADES AWAY =====
+// ===== MOOD CHECK-IN — SHOWS ONCE PER SESSION =====
 const moodMessages = {
     calm: "That's wonderful! 🌿 Keep nurturing yourself — rest, breathe, and enjoy this moment. You're doing great.",
     happy: "I'm so glad for you! ✨ Hold onto this feeling — you deserve joy and light. Share it gently with someone today.",
@@ -604,12 +604,19 @@ const moodBtns = document.querySelectorAll('.mood-btn');
 const resultBox = document.getElementById('checkinResult');
 const closeBtn = document.getElementById('closeCheckin');
 
-// Close when clicking X
+// Check if user already responded this session
+const hasCheckedIn = sessionStorage.getItem('hasCheckedIn');
+if (hasCheckedIn === 'true') {
+    overlay.style.display = 'none'; // Hide completely
+}
+
+// Close manually
 closeBtn.addEventListener('click', () => {
     overlay.classList.add('hidden');
+    sessionStorage.setItem('hasCheckedIn', 'true');
 });
 
-// Show message then fade out after 4 seconds
+// When user picks a mood — save and hide
 moodBtns.forEach(btn => {
     btn.addEventListener('click', () => {
         moodBtns.forEach(b => b.classList.remove('selected'));
@@ -617,6 +624,9 @@ moodBtns.forEach(btn => {
         
         const mood = btn.dataset.mood;
         resultBox.innerHTML = `<p>${moodMessages[mood]}</p>`;
+        
+        // Remember they've checked in this session
+        sessionStorage.setItem('hasCheckedIn', 'true');
         
         // Fade out after 4 seconds
         setTimeout(() => {

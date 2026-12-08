@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Understanding Acute Stress — what it is, how it feels, and healthy ways to cope">
     <title>Understanding Acute Stress — Gentle Priority</title>
+<button class="bookmark-btn" id="bookmarkBtn" onclick="toggleBookmark()">
+    <span class="bookmark-icon">☆</span>
+    <span class="bookmark-text">Save Article</span>
+</button>
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -89,5 +94,51 @@
             <p>© Angelo StaLucia. All rights reserved.</p>
         </div>
     </footer>
+    <script>
+// ===== BOOKMARK / SAVE ARTICLE =====
+const articleKey = 'savedArticles';
+const pageTitle = document.title.replace(' — Gentle Priority', '');
+const pageUrl = window.location.href;
+
+// Check if this article is already saved
+function isSaved() {
+    const saved = JSON.parse(localStorage.getItem(articleKey) || '[]');
+    return saved.some(item => item.url === pageUrl);
+}
+
+// Update button appearance
+function updateBookmarkButton() {
+    const btn = document.getElementById('bookmarkBtn');
+    if (isSaved()) {
+        btn.classList.add('saved');
+        btn.querySelector('.bookmark-icon').textContent = '★';
+        btn.querySelector('.bookmark-text').textContent = 'Saved';
+    } else {
+        btn.classList.remove('saved');
+        btn.querySelector('.bookmark-icon').textContent = '☆';
+        btn.querySelector('.bookmark-text').textContent = 'Save Article';
+    }
+}
+
+// Toggle save/unsave
+function toggleBookmark() {
+    let saved = JSON.parse(localStorage.getItem(articleKey) || '[]');
+    
+    if (isSaved()) {
+        // Remove from saved
+        saved = saved.filter(item => item.url !== pageUrl);
+    } else {
+        // Add to saved
+        saved.push({ title: pageTitle, url: pageUrl });
+    }
+    
+    localStorage.setItem(articleKey, JSON.stringify(saved));
+    updateBookmarkButton();
+}
+
+// Run on page load
+updateBookmarkButton();
+</script>
+
 </body>
 </html>

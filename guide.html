@@ -159,8 +159,8 @@
             <nav class="nav-links" id="navLinks">
                 <a href="index.html">Home</a>
                 <a href="index.html#articles">Articles</a>
-                <a href="saved.html">My Saved</a>
-                <a href="mood-log.html">Mood Log</a>
+                <a href="support-wall.html">Support Wall</a>
+                <a href="financial-aid.html">Get Support</a>
                 <a href="guide.html" class="active">Guide</a>
             </nav>
         </div>
@@ -237,30 +237,28 @@
         const answers = { mood: null, need: null, time: null };
         let currentStep = 1;
 
-
         const recommendations = {
             overwhelmed: {
                 understanding: {
                     quick: [{ title: 'What Is Mental Health?', desc: 'A gentle reminder of what matters most', link: 'mentalhealth-what-is.html' }],
                     read: [
-                        { title: 'Understanding Stress', desc: 'Learn what happens in your mind and body', link: 'stress-acute.html' },
-                        { title: 'Emotional Burnout', desc: 'Recognizing when you\'ve given too much', link: 'burnout-signs.html' }
+                        { title: 'Understanding Acute Stress', desc: 'Learn what happens in your mind and body when stress builds up', link: 'acute-stress.html' },
+                        { title: 'Signs of Emotional Burnout', desc: 'Recognizing when you\'ve given too much for too long', link: 'burnout.html' }
                     ],
                     plan: [
-                        { title: '10 Daily Habits', desc: 'Small gentle changes that make a big difference', link: '10-daily-habits.html' },
-                        { title: 'Self-Care Basics', desc: 'Building a routine that supports you', link: 'selfcare-what-is.html' }
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Small gentle changes that make a big difference', link: 'mental-health-habits.html' },
+                        { title: 'What Is Self-Care?', desc: 'Building a routine that supports you', link: 'selfcare-what-is.html' }
                     ]
                 },
                 coping: {
-                    quick: [{ title: 'Self-Care Basics', desc: 'One small step you can take right now', link: 'selfcare-what-is.html' }],
+                    quick: [{ title: 'What Is Self-Care?', desc: 'One small step you can take right now', link: 'selfcare-what-is.html' }],
                     read: [
-                        { title: 'Understanding Overwhelm', desc: 'Small steps when everything feels too much', link: 'stress-overview.html' },
+                        { title: 'Understanding Emotional Stress', desc: 'Small steps when everything feels too much', link: 'emotional-stress.html' },
                         { title: 'Mental Self-Care', desc: 'Exercises to quiet the mind', link: 'selfcare-mental.html' }
                     ],
                     plan: [
-                        { title: 'Understanding Overwhelm', desc: 'Small steps when everything feels too much', link: 'stress-overview.html' },
-                        { title: 'Mental Self-Care', desc: 'Exercises to quiet the mind', link: 'selfcare-mental.html' }
-
+                        { title: 'Physical Self-Care', desc: 'Gentle ways to reset your body and mind', link: 'selfcare-physical.html' },
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Building calm, one day at a time', link: 'mental-health-habits.html' }
                     ]
                 },
                 selfcare: {
@@ -270,19 +268,19 @@
                         { title: 'Emotional Self-Care', desc: 'Allowing yourself to feel without judgment', link: 'selfcare-emotional.html' }
                     ],
                     plan: [
-                        { title: 'Self-Care Basics', desc: 'Where to start when building a kinder routine', link: 'selfcare-what-is.html' },
-                        { title: '10 Daily Habits', desc: 'Small daily practices that restore you', link: '10-daily-habits.html' }
+                        { title: 'What Is Self-Care?', desc: 'Where to start when building a kinder routine', link: 'selfcare-what-is.html' },
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Small daily practices that restore you', link: 'mental-health-habits.html' }
                     ]
                 },
                 hope: {
-                    quick: [{ title: 'Others — Gentle Reminders', desc: 'Kind words when you need them most', link: 'others.html' }],
+                    quick: [{ title: 'Others', desc: 'Kind words when you need them most', link: 'others.html' }],
                     read: [
-                        { title: 'What Is Mental Health', desc: 'You are more than your hardest days', link: 'mentalhealth-what-is.html' },
+                        { title: 'What Is Mental Health?', desc: 'You are more than your hardest days', link: 'mentalhealth-what-is.html' },
                         { title: 'Emotional Self-Care', desc: 'Being gentle with yourself through hard times', link: 'selfcare-emotional.html' }
                     ],
                     plan: [
-                        { title: '10 Daily Habits', desc: 'Progress, not perfection', link: '10-daily-habits.html' },
-                        { title: 'Self-Care Basics', desc: 'Every step forward counts', link: 'selfcare-what-is.html' }
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Progress, not perfection', link: 'mental-health-habits.html' },
+                        { title: 'What Is Self-Care?', desc: 'Every step forward counts', link: 'selfcare-what-is.html' }
                     ]
                 }
             },
@@ -291,44 +289,44 @@
                     quick: [{ title: 'What Is Mental Health?', desc: 'Understanding your emotional well-being', link: 'mentalhealth-what-is.html' }],
                     read: [
                         { title: 'Understanding Depression', desc: 'What it is, and what it isn\'t', link: 'depression-overview.html' },
-                        { title: 'Seasonal Affective Disorder', desc: 'When the seasons affect how you feel', link: 'seasonal-affective.html' }
+                        { title: 'Seasonal Affective Disorder', desc: 'When the darker seasons affect how you feel', link: 'seasonal-affective.html' }
                     ],
                     plan: [
-                        { title: 'Self-Care Basics', desc: 'Where to start when even small things feel hard', link: 'selfcare-what-is.html' },
-                        { title: '10 Daily Habits', desc: 'One small gentle step each day', link: '10-daily-habits.html' }
+                        { title: 'What Is Self-Care?', desc: 'Where to start when even small things feel hard', link: 'selfcare-what-is.html' },
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'One small gentle step each day', link: 'mental-health-habits.html' }
                     ]
                 },
                 coping: {
-                    quick: [{ title: 'Gentle Reminders', desc: 'Things to hold onto when days are hard', link: 'others.html' }],
+                    quick: [{ title: 'Others', desc: 'Things to hold onto when days are hard', link: 'others.html' }],
                     read: [
                         { title: 'Emotional Self-Care', desc: 'Being kind to your feelings', link: 'selfcare-emotional.html' },
-                        { title: 'Self-Care Basics', desc: 'Simple acts of care for yourself', link: 'selfcare-what-is.html' }
+                        { title: 'What Is Self-Care?', desc: 'Simple acts of care for yourself', link: 'selfcare-what-is.html' }
                     ],
                     plan: [
                         { title: 'Physical Self-Care', desc: 'Caring for your body to support your mind', link: 'selfcare-physical.html' },
-                        { title: '10 Daily Habits', desc: 'Building light in small ways', link: '10-daily-habits.html' }
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Building light in small ways', link: 'mental-health-habits.html' }
                     ]
                 },
                 selfcare: {
-                    quick: [{ title: 'Self-Care Basics', desc: 'Start simply, be gentle', link: 'selfcare-what-is.html' }],
+                    quick: [{ title: 'What Is Self-Care?', desc: 'Start simply, be gentle', link: 'selfcare-what-is.html' }],
                     read: [
                         { title: 'Physical Self-Care', desc: 'Rest, food, and movement matter', link: 'selfcare-physical.html' },
                         { title: 'Emotional Self-Care', desc: 'Your feelings deserve care too', link: 'selfcare-emotional.html' }
                     ],
                     plan: [
                         { title: 'Mental Self-Care', desc: 'Exercises that comfort your mind', link: 'selfcare-mental.html' },
-                        { title: '10 Daily Habits', desc: 'Small acts of kindness to yourself', link: '10-daily-habits.html' }
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Small acts of kindness to yourself', link: 'mental-health-habits.html' }
                     ]
                 },
                 hope: {
-                    quick: [{ title: 'Gentle Reminders', desc: 'Brighter days are ahead 💛', link: 'others.html' }],
+                    quick: [{ title: 'Others', desc: 'Brighter days are ahead 💛', link: 'others.html' }],
                     read: [
-                        { title: 'What Is Mental Health', desc: 'Your story is still being written', link: 'mentalhealth-what-is.html' },
+                        { title: 'What Is Mental Health?', desc: 'Your story is still being written', link: 'mentalhealth-what-is.html' },
                         { title: 'Seasonal Affective Disorder', desc: 'Seasons change — so will this', link: 'seasonal-affective.html' }
                     ],
                     plan: [
-                        { title: '10 Daily Habits', desc: 'One step at a time, one day at a time', link: '10-daily-habits.html' },
-                        { title: 'Self-Care Basics', desc: 'You don\'t have to rush healing', link: 'selfcare-what-is.html' }
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'One step at a time, one day at a time', link: 'mental-health-habits.html' },
+                        { title: 'What Is Self-Care?', desc: 'You don\'t have to rush healing', link: 'selfcare-what-is.html' }
                     ]
                 }
             },
@@ -336,23 +334,23 @@
                 understanding: {
                     quick: [{ title: 'What Is Mental Health?', desc: 'A gentle overview of your well-being', link: 'mentalhealth-what-is.html' }],
                     read: [
-                        { title: 'Understanding Anxiety', desc: 'What\'s happening and why', link: 'anxiety-overview.html' },
-                        { title: 'Generalized Anxiety Disorder', desc: 'When worry feels constant', link: 'generalized-anxiety-guide.html' }
+                        { title: 'Anxiety', desc: 'What\'s happening and why', link: 'anxiety-overview.html' },
+                        { title: 'Generalized Anxiety Disorder', desc: 'When worry feels constant and hard to control', link: 'generalized-anxiety-guide.html' }
                     ],
                     plan: [
                         { title: 'Mental Self-Care', desc: 'Practices to calm an overactive mind', link: 'selfcare-mental.html' },
-                        { title: '10 Daily Habits', desc: 'Building calm into your day', link: '10-daily-habits.html' }
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Building calm into your day', link: 'mental-health-habits.html' }
                     ]
                 },
                 coping: {
                     quick: [{ title: 'Mental Self-Care', desc: 'Quick techniques to feel calmer now', link: 'selfcare-mental.html' }],
                     read: [
                         { title: 'Panic Disorder', desc: 'Understanding sudden anxiety spikes', link: 'panic-disorder-explained.html' },
-                        { title: 'Understanding Anxiety', desc: 'What helps when worry feels big', link: 'anxiety-overview.html' }
+                        { title: 'Anxiety', desc: 'What helps when worry feels big', link: 'anxiety-overview.html' }
                     ],
                     plan: [
                         { title: 'Physical Self-Care', desc: 'How your body affects your mind', link: 'selfcare-physical.html' },
-                        { title: 'Self-Care Basics', desc: 'Building a calmer routine', link: 'selfcare-what-is.html' }
+                        { title: 'What Is Self-Care?', desc: 'Building a calmer routine', link: 'selfcare-what-is.html' }
                     ]
                 },
                 selfcare: {
@@ -362,19 +360,19 @@
                         { title: 'Physical Self-Care', desc: 'Reconnecting with your body', link: 'selfcare-physical.html' }
                     ],
                     plan: [
-                        { title: 'Self-Care Basics', desc: 'Gentle daily habits for peace', link: 'selfcare-what-is.html' },
-                        { title: '10 Daily Habits', desc: 'Small steps toward calm', link: '10-daily-habits.html' }
+                        { title: 'What Is Self-Care?', desc: 'Gentle daily habits for peace', link: 'selfcare-what-is.html' },
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Small steps toward calm', link: 'mental-health-habits.html' }
                     ]
                 },
                 hope: {
-                    quick: [{ title: 'Gentle Reminders', desc: 'You are stronger than your anxiety 💚', link: 'others.html' }],
+                    quick: [{ title: 'Others', desc: 'You are stronger than your anxiety 💚', link: 'others.html' }],
                     read: [
-                        { title: 'What Is Mental Health', desc: 'Anxiety is not all of you', link: 'mentalhealth-what-is.html' },
-                        { title: 'Understanding Anxiety', desc: 'This is hard, but it is manageable', link: 'anxiety-overview.html' }
+                        { title: 'What Is Mental Health?', desc: 'Anxiety is not all of you', link: 'mentalhealth-what-is.html' },
+                        { title: 'Anxiety', desc: 'This is hard, but it is manageable', link: 'anxiety-overview.html' }
                     ],
                     plan: [
-                        { title: '10 Daily Habits', desc: 'Progress feels quiet sometimes — keep going', link: '10-daily-habits.html' },
-                        { title: 'Self-Care Basics', desc: 'Be patient with your healing', link: 'selfcare-what-is.html' }
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Progress feels quiet sometimes — keep going', link: 'mental-health-habits.html' },
+                        { title: 'What Is Self-Care?', desc: 'Be patient with your healing', link: 'selfcare-what-is.html' }
                     ]
                 }
             },
@@ -382,45 +380,45 @@
                 understanding: {
                     quick: [{ title: 'What Is Mental Health?', desc: 'Rest is part of health too', link: 'mentalhealth-what-is.html' }],
                     read: [
-                        { title: 'Emotional Burnout', desc: 'Recognizing when you need rest', link: 'burnout-signs.html' },
-                        { title: 'Understanding Chronic Stress', desc: 'Long-term stress and your energy', link: 'stress-chronic.html' }
+                        { title: 'Signs of Emotional Burnout', desc: 'Recognizing when you need rest', link: 'burnout.html' },
+                        { title: 'Understanding Chronic Stress', desc: 'Long-term stress and how it affects your energy', link: 'chronic-stress.html' }
                     ],
                     plan: [
                         { title: 'Physical Self-Care', desc: 'Sleep, rest, and restoration', link: 'selfcare-physical.html' },
-                        { title: '10 Daily Habits', desc: 'Slowing down is okay', link: '10-daily-habits.html' }
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Slowing down is okay', link: 'mental-health-habits.html' }
                     ]
                 },
                 coping: {
                     quick: [{ title: 'Physical Self-Care', desc: 'Rest is not laziness — it\'s essential', link: 'selfcare-physical.html' }],
                     read: [
-                        { title: 'Workplace Stress', desc: 'Setting boundaries when work drains you', link: 'stress-work.html' },
-                        { title: 'Self-Care Basics', desc: 'It\'s okay to take a break', link: 'selfcare-what-is.html' }
+                        { title: 'Workplace Stress', desc: 'Setting boundaries when work drains you', link: 'workplace-stress.html' },
+                        { title: 'What Is Self-Care?', desc: 'It\'s okay to take a break', link: 'selfcare-what-is.html' }
                     ],
                     plan: [
                         { title: 'Emotional Self-Care', desc: 'Being kind to yourself when you\'re exhausted', link: 'selfcare-emotional.html' },
-                        { title: '10 Daily Habits', desc: 'Building rest into your routine', link: '10-daily-habits.html' }
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Building rest into your routine', link: 'mental-health-habits.html' }
                     ]
                 },
                 selfcare: {
                     quick: [{ title: 'Physical Self-Care', desc: 'Start here — rest deeply', link: 'selfcare-physical.html' }],
                     read: [
-                        { title: 'Self-Care Basics', desc: 'Care doesn\'t have to be complicated', link: 'selfcare-what-is.html' },
+                        { title: 'What Is Self-Care?', desc: 'Care doesn\'t have to be complicated', link: 'selfcare-what-is.html' },
                         { title: 'Mental Self-Care', desc: 'Give your mind a break too', link: 'selfcare-mental.html' }
                     ],
                     plan: [
-                        { title: '10 Daily Habits', desc: 'Small restorative moments throughout the day', link: '10-daily-habits.html' },
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Small restorative moments throughout the day', link: 'mental-health-habits.html' },
                         { title: 'Emotional Self-Care', desc: 'Let yourself be cared for', link: 'selfcare-emotional.html' }
                     ]
                 },
                 hope: {
-                    quick: [{ title: 'Gentle Reminders', desc: 'Your energy will return 💚', link: 'others.html' }],
+                    quick: [{ title: 'Others', desc: 'Your energy will return 💚', link: 'others.html' }],
                     read: [
-                        { title: 'Emotional Burnout', desc: 'Recovery takes time — that\'s okay', link: 'burnout-signs.html' },
-                        { title: 'What Is Mental Health', desc: 'Your worth isn\'t tied to how productive you are', link: 'mentalhealth-what-is.html' }
+                        { title: 'Signs of Emotional Burnout', desc: 'Recovery takes time — that\'s okay', link: 'burnout.html' },
+                        { title: 'What Is Mental Health?', desc: 'Your worth isn\'t tied to how productive you are', link: 'mentalhealth-what-is.html' }
                     ],
                     plan: [
-                        { title: '10 Daily Habits', desc: 'Healing is slow — that doesn\'t mean it\'s not happening', link: '10-daily-habits.html' },
-                        { title: 'Self-Care Basics', desc: 'Be gentle with yourself right now', link: 'selfcare-what-is.html' }
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Healing is slow — that doesn\'t mean it\'s not happening', link: 'mental-health-habits.html' },
+                        { title: 'What Is Self-Care?', desc: 'Be gentle with yourself right now', link: 'selfcare-what-is.html' }
                     ]
                 }
             },
@@ -429,22 +427,22 @@
                     quick: [{ title: 'What Is Mental Health?', desc: 'Building awareness and balance', link: 'mentalhealth-what-is.html' }],
                     read: [
                         { title: 'Understanding Trauma', desc: 'Learning about the healing journey', link: 'trauma-overview.html' },
-                        { title: 'Self-Care Basics', desc: 'Maintaining your well-being', link: 'selfcare-what-is.html' }
+                        { title: 'What Is Self-Care?', desc: 'Maintaining your well-being', link: 'selfcare-what-is.html' }
                     ],
                     plan: [
-                        { title: '10 Daily Habits', desc: 'Keeping your mind and heart healthy', link: '10-daily-habits.html' },
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Keeping your mind and heart healthy', link: 'mental-health-habits.html' },
                         { title: 'Mental Self-Care', desc: 'Practices to stay balanced', link: 'selfcare-mental.html' }
                     ]
                 },
                 coping: {
-                    quick: [{ title: 'Self-Care Basics', desc: 'Simple ways to maintain balance', link: 'selfcare-what-is.html' }],
+                    quick: [{ title: 'What Is Self-Care?', desc: 'Simple ways to maintain balance', link: 'selfcare-what-is.html' }],
                     read: [
                         { title: 'Mental Self-Care', desc: 'Keeping your mind peaceful', link: 'selfcare-mental.html' },
                         { title: 'Emotional Self-Care', desc: 'Honoring all your feelings', link: 'selfcare-emotional.html' }
                     ],
                     plan: [
                         { title: 'Physical Self-Care', desc: 'A healthy body supports a healthy mind', link: 'selfcare-physical.html' },
-                        { title: '10 Daily Habits', desc: 'Consistency over intensity', link: '10-daily-habits.html' }
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Consistency over intensity', link: 'mental-health-habits.html' }
                     ]
                 },
                 selfcare: {
@@ -454,18 +452,18 @@
                         { title: 'Physical Self-Care', desc: 'Keeping your body cared for', link: 'selfcare-physical.html' }
                     ],
                     plan: [
-                        { title: 'Self-Care Basics', desc: 'Building a sustainable routine', link: 'selfcare-what-is.html' },
-                        { title: '10 Daily Habits', desc: 'Long-term gentle habits', link: '10-daily-habits.html' }
+                        { title: 'What Is Self-Care?', desc: 'Building a sustainable routine', link: 'selfcare-what-is.html' },
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Long-term gentle habits', link: 'mental-health-habits.html' }
                     ]
                 },
                 hope: {
-                    quick: [{ title: 'Gentle Reminders', desc: 'You\'re doing great 💚', link: 'others.html' }],
+                    quick: [{ title: 'Others', desc: 'You\'re doing great 💚', link: 'others.html' }],
                     read: [
-                        { title: 'What Is Mental Health', desc: 'Mental health is for everyone, every day', link: 'mentalhealth-what-is.html' },
-                        { title: 'Self-Care Basics', desc: 'Care is a gift you give yourself daily', link: 'selfcare-what-is.html' }
+                        { title: 'What Is Mental Health?', desc: 'Mental health is for everyone, every day', link: 'mentalhealth-what-is.html' },
+                        { title: 'What Is Self-Care?', desc: 'Care is a gift you give yourself daily', link: 'selfcare-what-is.html' }
                     ],
                     plan: [
-                        { title: '10 Daily Habits', desc: 'Beautiful ongoing practices', link: '10-daily-habits.html' },
+                        { title: '10 Daily Habits to Improve Your Mental Health', desc: 'Beautiful ongoing practices', link: 'mental-health-habits.html' },
                         { title: 'Mental Self-Care', desc: 'Peace is a journey, not a destination', link: 'selfcare-mental.html' }
                     ]
                 }

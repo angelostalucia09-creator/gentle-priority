@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Gentle Priority — mental health resources, articles, and support">
@@ -69,27 +70,6 @@
             <a href="support-wall.html">Support Wall</a>
             <a href="financial-aid.html">Get Support</a>
         </nav>
-<!-- Mental Health Check-In -->
-<section class="checkin-section" id="checkin">
-    <div class="checkin-container">
-        <h2>🌿 How Are You Feeling Today?</h2>
-        <p class="checkin-subtitle">There's no right or wrong — just be honest with yourself 💚</p>
-        
-        <div class="mood-options">
-            <button class="mood-btn" data-mood="calm" data-desc="Calm & steady">😌</button>
-            <button class="mood-btn" data-mood="happy" data-desc="Good & hopeful">😊</button>
-            <button class="mood-btn" data-mood="tired" data-desc="Tired & drained">😔</button>
-            <button class="mood-btn" data-mood="anxious" data-desc="Worried & on edge">😰</button>
-            <button class="mood-btn" data-mood="overwhelmed" data-desc="Too much to handle">😣</button>
-            <button class="mood-btn" data-mood="sad" data-desc="Low & sad">😢</button>
-        </div>
-        
-        <div class="checkin-result" id="checkin-result">
-            <p>Pick a mood above to see a gentle reminder just for you 💚</p>
-        </div>
-    </div>
-</section>
-
         <div class="header-actions">
             <span id="userName" class="user-greeting">Hi, Angelo Sta Lucia</span>
             <a href="#" class="btn btn-outline" id="logoutBtn">🚪 Log Out</a>
@@ -429,6 +409,27 @@
             <div id="feedbackStatus"></div>
         </form>
     </section>
+<!-- Welcome Check-In — First Thing Visitors See -->
+<div class="checkin-overlay" id="checkinOverlay">
+    <div class="checkin-popup">
+        <span class="close-checkin" id="closeCheckin">×</span>
+        <h2>🌿 How Are You Feeling Today?</h2>
+        <p class="checkin-subtitle">There's no right or wrong — just be honest with yourself 💚</p>
+        
+        <div class="mood-options">
+            <button class="mood-btn" data-mood="calm">😌</button>
+            <button class="mood-btn" data-mood="happy">😊</button>
+            <button class="mood-btn" data-mood="tired">😔</button>
+            <button class="mood-btn" data-mood="anxious">😰</button>
+            <button class="mood-btn" data-mood="overwhelmed">😣</button>
+            <button class="mood-btn" data-mood="sad">😢</button>
+        </div>
+        
+        <div class="checkin-result" id="checkinResult">
+            <p>Pick a mood above to see a gentle reminder just for you 💚</p>
+        </div>
+    </div>
+</div>
 
     <!-- Footer -->
     <footer>
@@ -586,32 +587,45 @@ document.addEventListener('click', function(e) {
     }
 });
 </script>
+
 <script>
-// ===== MOOD CHECK-IN =====
+// ===== MOOD CHECK-IN — SHOWS FIRST, FADES AWAY =====
 const moodMessages = {
     calm: "That's wonderful! 🌿 Keep nurturing yourself — rest, breathe, and enjoy this moment. You're doing great.",
     happy: "I'm so glad for you! ✨ Hold onto this feeling — you deserve joy and light. Share it gently with someone today.",
     tired: "It's okay to feel tired. 🫂 Your battery simply needs recharging. Rest is not lazy — it's necessary. Go easy on yourself today.",
-    anxious: "Take a deep breath with me. 💛 Inhale... and exhale. You are safe in this moment. One thing at a time. You don't have to carry it all right now.",
-    overwhelmed: "Everything can feel too heavy sometimes. 🌱 Take one tiny step — just one. It doesn't have to be perfect. You are enough, even on the hard days.",
-    sad: "It's okay not to be okay. 💙 Your feelings are real and valid. Cry if you need to. This feeling won't last forever — brighter days are ahead."
+    anxious: "Take a deep breath with me. 💛 Inhale... and exhale. You are safe in this moment. One thing at a time.",
+    overwhelmed: "Everything can feel too heavy sometimes. 🌱 Take one tiny step — just one. You don't have to have it all figured out.",
+    sad: "It's okay not to be okay. 💙 Your feelings are real and valid. This feeling won't last forever — brighter days are ahead."
 };
 
+const overlay = document.getElementById('checkinOverlay');
 const moodBtns = document.querySelectorAll('.mood-btn');
-const resultBox = document.getElementById('checkin-result');
+const resultBox = document.getElementById('checkinResult');
+const closeBtn = document.getElementById('closeCheckin');
 
+// Close when clicking X
+closeBtn.addEventListener('click', () => {
+    overlay.classList.add('hidden');
+});
+
+// Show message then fade out after 4 seconds
 moodBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-        // Remove previous selection
         moodBtns.forEach(b => b.classList.remove('selected'));
-        // Highlight selected
         btn.classList.add('selected');
-        // Show message
+        
         const mood = btn.dataset.mood;
         resultBox.innerHTML = `<p>${moodMessages[mood]}</p>`;
+        
+        // Fade out after 4 seconds
+        setTimeout(() => {
+            overlay.classList.add('hidden');
+        }, 4000);
     });
 });
 </script>
+
 
 </body>
 </html>

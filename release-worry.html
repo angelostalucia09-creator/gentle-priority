@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let It Go — Gentle Priority</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .release-container {
+            max-width: 550px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+            text-align: center;
+        }
+
+        .release-card {
+            background: linear-gradient(135deg, var(--soft-green), #ffffff);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .release-card h2 {
+            color: var(--dark-green);
+            font-size: 1.7rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .release-card > p {
+            color: var(--text-green);
+            margin-bottom: 2rem;
+        }
+
+        .worry-input-wrapper {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        #worryInput {
+            width: 100%;
+            min-height: 140px;
+            padding: 1.2rem;
+            border: 2px solid var(--border-green);
+            border-radius: 16px;
+            font-size: 1rem;
+            resize: none;
+            background: white;
+            color: var(--text-green);
+            transition: all 0.3s ease;
+        }
+
+        #worryInput:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
+        }
+
+        #worryInput::placeholder {
+            color: #b0bca8;
+        }
+
+        .btn-release {
+            padding: 0.9rem 2.2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-release:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-release:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .worry-display {
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .worry-text {
+            font-size: 1.1rem;
+            color: var(--text-green);
+            font-style: italic;
+            line-height: 1.6;
+            transition: all 1.2s ease-in-out;
+        }
+
+        .flying-away {
+            opacity: 0 !important;
+            transform: translateY(-60px) scale(0.8);
+            filter: blur(4px);
+        }
+
+        .message-box {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: var(--light-green);
+            border-radius: 12px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.8s ease;
+        }
+
+        .message-box.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .message-box h3 {
+            color: var(--dark-green);
+            margin: 0 0 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .message-box p {
+            color: var(--text-green);
+            margin: 0;
+            font-size: 0.98rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .btn-start-again {
+            margin-top: 1.5rem;
+            padding: 0.7rem 1.8rem;
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-start-again:hover {
+            background: var(--light-green);
+        }
+
+        .note {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #99aa99;
+        }
+
+        .floating-bird {
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0;
+            transition: all 2s ease-out;
+            pointer-events: none;
+        }
+
+        .flying {
+            opacity: 1;
+            transform: translate(80px, -100px);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="538cc417-fbbb-4e00-9d2b-f706cf3ad00c.jpg" alt="Gentle Priority Logo" class="logo-img">
+                <h1>GENTLE<br>PRIORITY</h1>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="index.html#articles">Articles</a>
+                <a href="support-wall.html">Support Wall</a>
+                <a href="financial-aid.html">Get Support</a>
+                <a href="guide.html">Guide</a>
+                <a href="release-worry.html" class="active">Let It Go</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="release-container">
+        <div class="release-card">
+            <h2>🕊️ Let It Go</h2>
+            <p>Write down what's weighing on your mind — then watch it gently float away.<br><em>Nothing is saved or sent — just between you and this moment.</em></p>
+
+            <!-- Step 1: Type -->
+            <div id="step-type">
+                <div class="worry-input-wrapper">
+                    <textarea id="worryInput" placeholder="What would you like to let go of today? You can be honest — this is a safe space..."></textarea>
+                </div>
+                <button class="btn-release" id="releaseBtn" onclick="showWorry()">🕊️ Write It Down</button>
+            </div>
+
+            <!-- Step 2: Show & Release -->
+            <div id="step-release" class="hidden">
+                <div class="worry-display">
+                    <p id="worryText" class="worry-text"></p>
+                </div>
+                <button class="btn-release" id="letGoBtn" onclick="releaseWorry()">✨ Let It Float Away</button>
+                <div class="floating-bird" id="bird">🕊️</div>
+            </div>
+
+            <!-- Step 3: Done & Message -->
+            <div id="step-done" class="hidden">
+                <div class="message-box" id="messageBox">
+                    <h3>💚 It's Released</h3>
+                    <p>You don't have to carry it all right now. Take a deep breath in... and let it go.<br><br>One moment at a time. You're doing okay.</p>
+                </div>
+                <button class="btn-start-again" onclick="startAgain()">🌿 Release Something Else</button>
+            </div>
+
+            <p class="note">🔒 Completely private — nothing is stored or shared anywhere</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <p class="footer-title">GENTLE PRIORITY</p>
+                <p>You don't have to carry everything alone 💚</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Gentle Priority — Not a substitute for professional help.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        function showWorry() {
+            const input = document.getElementById('worryInput');
+            const text = input.value.trim();
+            
+            if (!text) {
+                input.focus();
+                return;
+            }
+            
+            // Move to release step
+            document.getElementById('step-type').classList.add('hidden');
+            document.getElementById('step-release').classList.remove('hidden');
+            document.getElementById('worryText').textContent = `"${text}"`;
+        }
+
+        function releaseWorry() {
+            const worryText = document.getElementById('worryText');
+            const bird = document.getElementById('bird');
+            const letGoBtn = document.getElementById('letGoBtn');
+            
+            // Disable button during animation
+            letGoBtn.disabled = true;
+            letGoBtn.textContent = "🕊️ Releasing...";
+            
+            // Bird flies away
+            bird.classList.add('flying');
+            
+            // Text fades and floats up
+            worryText.classList.add('flying-away');
+            
+            // Show message after animation
+            setTimeout(() => {
+                document.getElementById('step-release').classList.add('hidden');
+                document.getElementById('step-done').classList.remove('hidden');
+                document.getElementById('messageBox').classList.add('show');
+            }, 1400);
+        }
+
+        function startAgain() {
+            // Reset everything
+            document.getElementById('worryInput').value = '';
+            document.getElementById('worryText').textContent = '';
+            document.getElementById('worryText').classList.remove('flying-away');
+            document.getElementById('bird').classList.remove('flying');
+            document.getElementById('messageBox').classList.remove('show');
+            
+            // Go back to start
+            document.getElementById('step-done').classList.add('hidden');
+            document.getElementById('step-release').classList.add('hidden');
+            document.getElementById('step-type').classList.remove('hidden');
+            
+            // Reset button
+            const letGoBtn = document.getElementById('letGoBtn');
+            letGoBtn.disabled = false;
+            letGoBtn.textContent = "✨ Let It Float Away";
+        }
+    </script>
+
+</body>
+</html>

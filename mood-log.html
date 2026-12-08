@@ -6,10 +6,38 @@
     <title>Mood Log & Journal — Gentle Priority</title>
     <link rel="stylesheet" href="style.css">
     <style>
+        * { box-sizing: border-box; }
+        
         .mood-log-container {
-            max-width: 720px;
+            max-width: 760px;
             margin: 3rem auto;
             padding: 0 1.5rem;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary), var(--dark-green));
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        .welcome-banner h2 {
+            margin: 0 0 0.5rem;
+            font-size: 1.6rem;
+        }
+
+        .streak-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            margin-top: 0.8rem;
+            font-size: 0.95rem;
         }
 
         .log-card {
@@ -18,12 +46,7 @@
             padding: 2rem;
             box-shadow: var(--shadow-sm);
             margin-bottom: 2rem;
-        }
-
-        .log-card h2 {
-            color: var(--dark-green);
-            text-align: center;
-            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.6s ease-out;
         }
 
         .date-display {
@@ -43,81 +66,176 @@
 
         .mood-option {
             flex: 1;
-            min-width: 70px;
+            min-width: 80px;
             text-align: center;
-            padding: 1rem 0.5rem;
+            padding: 1.2rem 0.6rem;
             border: 2px solid var(--border-green);
-            border-radius: 12px;
+            border-radius: 16px;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             background: var(--white);
         }
 
         .mood-option:hover {
             border-color: var(--primary);
-            transform: translateY(-3px);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.15);
         }
 
         .mood-option.selected {
-            background: var(--primary);
-            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--dark-green));
+            border-color: transparent;
             color: white;
+            transform: scale(1.08);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
         }
 
         .mood-emoji {
-            font-size: 1.8rem;
-            margin-bottom: 0.3rem;
+            font-size: 2rem;
+            margin-bottom: 0.4rem;
+            transition: transform 0.3s ease;
+        }
+
+        .mood-option.selected .mood-emoji {
+            animation: bounce 0.5s ease;
         }
 
         .mood-label {
             font-size: 0.85rem;
+            font-weight: 500;
         }
 
         .journal-prompt {
             background: var(--light-green);
-            border-radius: 12px;
-            padding: 1.2rem;
+            border-radius: 16px;
+            padding: 1.5rem;
             margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .journal-prompt:hover {
+            background: #e0f2e0;
         }
 
         .prompt-text {
             font-weight: 500;
             color: var(--dark-green);
             margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .shuffle-prompt {
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: var(--primary);
+            transition: transform 0.3s ease;
+            padding: 0.2rem 0.5rem;
+        }
+
+        .shuffle-prompt:hover {
+            transform: rotate(180deg);
         }
 
         textarea {
             width: 100%;
-            min-height: 100px;
+            min-height: 120px;
             border: 2px solid var(--border-green);
-            border-radius: 10px;
-            padding: 1rem;
+            border-radius: 12px;
+            padding: 1.2rem;
             font-size: 1rem;
-            line-height: 1.6;
+            line-height: 1.7;
             resize: vertical;
             font-family: inherit;
             margin-bottom: 1rem;
+            transition: border 0.3s ease, box-shadow 0.3s ease;
         }
 
         textarea:focus {
             outline: none;
             border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
         }
 
         .save-btn {
             width: 100%;
-            padding: 0.9rem;
-            background: var(--primary);
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--dark-green));
             color: white;
             border: none;
-            border-radius: 10px;
+            border-radius: 12px;
             font-size: 1rem;
+            font-weight: 500;
             cursor: pointer;
-            transition: background 0.3s ease;
+            transition: all 0.3s ease;
         }
 
         .save-btn:hover {
-            background: var(--dark-green);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.25);
+        }
+
+        .save-btn:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            text-align: center;
+            color: var(--dark-green);
+            background: var(--light-green);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+            pointer-events: none;
+        }
+
+        .success-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .insights-section {
+            background: linear-gradient(135deg, #f1f8e9, #e8f5e9);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .insights-section h3 {
+            color: var(--dark-green);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .insight-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.2rem;
+            text-align: center;
+        }
+
+        .insight-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .insight-label {
+            font-size: 0.85rem;
+            color: var(--text-green);
+            margin-top: 0.3rem;
         }
 
         .entries-section h3 {
@@ -129,10 +247,19 @@
 
         .entry-card {
             background: var(--white);
-            border-radius: 12px;
-            padding: 1.2rem;
+            border-radius: 16px;
+            padding: 1.5rem;
             margin-bottom: 1rem;
             box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(15px);
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .entry-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.08);
         }
 
         .entry-header {
@@ -148,38 +275,80 @@
         }
 
         .entry-mood {
-            font-size: 1.5rem;
-        }
-
-        .entry-text {
-            color: #424242;
-            line-height: 1.6;
+            font-size: 1.8rem;
         }
 
         .delete-entry {
             background: none;
             border: none;
             color: #e57373;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             cursor: pointer;
-            padding: 0.2rem 0.5rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+
+        .delete-entry:hover {
+            background: #ffebee;
         }
 
         .no-entries {
             text-align: center;
             color: var(--text-green);
             font-style: italic;
-            padding: 2rem;
+            padding: 3rem 2rem;
         }
 
-        .success-message {
-            text-align: center;
-            color: var(--dark-green);
+        .mood-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .mood-tag {
+            padding: 0.4rem 0.9rem;
             background: var(--light-green);
-            padding: 0.8rem;
-            border-radius: 8px;
-            margin-top: 1rem;
-            display: none;
+            color: var(--dark-green);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .mood-tag:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .mood-tag.selected {
+            background: var(--primary);
+            color: white;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1000;
         }
     </style>
 </head>
@@ -203,12 +372,46 @@
     </header>
 
     <main class="mood-log-container">
+
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+            <h2>🌿 Welcome Back</h2>
+            <p id="welcomeMessage">You're doing great showing up for yourself 💚</p>
+            <div class="streak-badge">
+                <span>🔥</span>
+                <span id="streakCount">0 day streak</span>
+            </div>
+        </div>
+
+        <!-- Weekly Insights -->
+        <div class="insights-section">
+            <h3>📊 Your Weekly Glow</h3>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <div class="insight-value" id="totalEntries">0</div>
+                    <div class="insight-label">Total Entries</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-value" id="weekEntries">0</div>
+                    <div class="insight-label">This Week</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-value" id="topMood">😊</div>
+                    <div class="insight-label">Most Frequent</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-value" id="avgMood">—</div>
+                    <div class="insight-label">Weekly Vibe</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Today's Entry -->
         <div class="log-card">
-            <h2>🌿 Today's Mood & Journal</h2>
+            <h2 style="text-align:center; color:var(--dark-green); margin:0 0 0.5rem;">How are you feeling today?</h2>
             <p class="date-display" id="currentDate"></p>
 
             <!-- Mood Picker -->
-            <p style="text-align:center; color: var(--text-green); margin-bottom: 1rem;">How are you feeling right now?</p>
             <div class="mood-selector">
                 <div class="mood-option" data-mood="calm" data-emoji="😌">
                     <div class="mood-emoji">😌</div>
@@ -236,28 +439,40 @@
                 </div>
             </div>
 
+            <!-- Quick Tags -->
+            <p style="margin:1.5rem 0 0.5rem; color:var(--text-green); font-size:0.95rem;">What else describes your day? (optional)</p>
+            <div class="mood-tags">
+                <span class="mood-tag" data-tag="🌧️ Rainy day">🌧️ Rainy</span>
+                <span class="mood-tag" data-tag="☀️ Sunny day">☀️ Sunny</span>
+                <span class="mood-tag" data-tag="👫 Good company">👫 With others</span>
+                <span class="mood-tag" data-tag="💤 Rested">💤 Rested</span>
+                <span class="mood-tag" data-tag="⚡ Busy">⚡ Busy</span>
+                <span class="mood-tag" data-tag="🌸 Peaceful">🌸 Peaceful</span>
+            </div>
+
             <!-- Journal Prompt -->
             <div class="journal-prompt">
-                <p class="prompt-text">💚 Today's Prompt:</p>
+                <p class="prompt-text">
+                    💚 Today's Thought
+                    <button class="shuffle-prompt" id="shufflePrompt" title="New prompt">🔀</button>
+                </p>
                 <p id="dailyPrompt">What's one small thing that brought you peace or joy today?</p>
             </div>
 
-            <textarea id="journalInput" placeholder="Type your thoughts here — there's no right or wrong. Just write whatever feels right for you today... 💚"></textarea>
+            <textarea id="journalInput" placeholder="Type freely — there's no right or wrong. Even one sentence is enough 💚"></textarea>
 
-            <button class="save-btn" onclick="saveEntry()">💾 Save Today's Entry</button>
-            <div class="success-message" id="successMsg">✓ Saved! Be proud of yourself for showing up today 💚</div>
+            <button class="save-btn" onclick="saveEntry()">✨ Save Today's Entry</button>
+            <div class="success-message" id="successMsg">✓ Beautiful! Your words are saved. Be proud of showing up today 💚</div>
         </div>
 
         <!-- Past Entries -->
         <div class="entries-section">
-            <h3>📂 Your Recent Entries</h3>
-            <div id="entriesList">
-                <!-- Entries load here automatically -->
-            </div>
+            <h3>📂 Your Journey</h3>
+            <div id="entriesList"></div>
         </div>
 
         <div style="text-align: center; margin: 3rem 0;">
-            <a href="index.html" class="btn btn-outline">← Back to Home</a>
+            <a href="index.html"← Back to Home</a>
         </div>
     </main>
 
@@ -269,13 +484,14 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>© 2026 Gentle Priority — Your entries are saved only on your own device, not online.</p>
+            <p>© 2026 Gentle Priority — Your entries stay private on your device only.</p>
         </div>
     </footer>
 
     <script>
-        // ===== SET TODAY'S DATE =====
+        // ===== DATE FORMATTING =====
         const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const shortDate = { month: 'short', day: 'numeric' };
         document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', dateOptions);
 
         // ===== DAILY JOURNAL PROMPTS =====
@@ -286,15 +502,30 @@
             "What would I tell a friend who feels the way I feel today?",
             "What helped me get through a hard day today?",
             "If today had a gentle message for me, what would it be?",
-            "What's one thing I can do tomorrow to be kind to myself?"
+            "What's one thing I can do tomorrow to be kind to myself?",
+            "What made me smile today?",
+            "What am I proud of accomplishing today, big or small?",
+            "What is one thing I can let go of today?"
         ];
-        const todayIndex = new Date().getDay();
-        document.getElementById('dailyPrompt').textContent = prompts[todayIndex];
+        let currentPromptIndex = new Date().getDay();
+        document.getElementById('dailyPrompt').textContent = prompts[currentPromptIndex];
+
+        // Shuffle prompt button
+        document.getElementById('shufflePrompt').addEventListener('click', () => {
+            let newIndex;
+            do {
+                newIndex = Math.floor(Math.random() * prompts.length);
+            } while (newIndex === currentPromptIndex);
+            currentPromptIndex = newIndex;
+            document.getElementById('dailyPrompt').textContent = prompts[currentPromptIndex];
+        });
 
         // ===== MOOD SELECTION =====
         let selectedMood = null;
         let selectedEmoji = null;
+        let selectedTags = [];
         const moodOptions = document.querySelectorAll('.mood-option');
+        const tagOptions = document.querySelectorAll('.mood-tag');
         
         moodOptions.forEach(option => {
             option.addEventListener('click', () => {
@@ -302,6 +533,20 @@
                 option.classList.add('selected');
                 selectedMood = option.dataset.mood;
                 selectedEmoji = option.dataset.emoji;
+            });
+        });
+
+        // Quick tags selection
+        tagOptions.forEach(tag => {
+            tag.addEventListener('click', () => {
+                const tagText = tag.dataset.tag;
+                if (tag.classList.contains('selected')) {
+                    tag.classList.remove('selected');
+                    selectedTags = selectedTags.filter(t => t !== tagText);
+                } else {
+                    tag.classList.add('selected');
+                    selectedTags.push(tagText);
+                }
             });
         });
 
@@ -320,50 +565,100 @@
 
             const entry = {
                 date: new Date().toLocaleDateString('en-US', dateOptions),
+                shortDate: new Date().toLocaleDateString('en-US', shortDate),
                 timestamp: new Date().toISOString(),
                 mood: selectedMood,
                 emoji: selectedEmoji,
+                tags: [...selectedTags],
                 text: text
             };
 
-            // Get existing entries and add new one
+            // Save to localStorage
             let entries = JSON.parse(localStorage.getItem('moodEntries') || '[]');
-            entries.unshift(entry); // newest at top
+            entries.unshift(entry);
             localStorage.setItem('moodEntries', JSON.stringify(entries));
 
-            // Show success and clear form
-            document.getElementById('successMsg').style.display = 'block';
-            setTimeout(() => {
-                document.getElementById('successMsg').style.display = 'none';
-            }, 3000);
+            // Update last saved date for streak tracking
+            localStorage.setItem('lastEntryDate', new Date().toDateString());
 
+            // Show success message with animation
+            const successMsg = document.getElementById('successMsg');
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 4000);
+
+            // Create confetti celebration 🎉
+            createConfetti();
+
+            // Reset form
             document.getElementById('journalInput').value = '';
             moodOptions.forEach(o => o.classList.remove('selected'));
+            tagOptions.forEach(t => t.classList.remove('selected'));
             selectedMood = null;
+            selectedTags = [];
 
             loadEntries();
+            updateInsights();
         }
 
-        // ===== LOAD SAVED ENTRIES =====
+        // ===== CONFETTI EFFECT =====
+        function createConfetti() {
+            const colors = ['#4caf50', '#81c784', '#a5d6a7', '#c8e6c9', '#e8f5e9'];
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                document.body.appendChild(confetti);
+                
+                const animation = confetti.animate([
+                    { 
+                        top: '-10px', 
+                        opacity: 1,
+                        transform: `rotate(0deg) translateX(0)`
+                    },
+                    { 
+                        top: '100vh', 
+                        opacity: 0,
+                        transform: `rotate(${Math.random() * 720}deg) translateX(${(Math.random() - 0.5) * 200}px)`
+                    }
+                ], {
+                    duration: 2000 + Math.random() * 1500,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+
+        // ===== LOAD & DISPLAY ENTRIES =====
         function loadEntries() {
             const entries = JSON.parse(localStorage.getItem('moodEntries') || '[]');
             const list = document.getElementById('entriesList');
 
             if (entries.length === 0) {
-                list.innerHTML = '<p class="no-entries">You haven\'t written anything yet. 💜<br>Your first entry will appear here — take your time, there\'s no rush.</p>';
+                list.innerHTML = '<p class="no-entries">🌱 Your journal is empty for now.<br>Your first entry will appear here — take your time, there\'s no rush.</p>';
                 return;
             }
 
-            list.innerHTML = entries.map((entry, index) => `
-                <div class="entry-card">
+            list.innerHTML = entries.map((entry, index) => {
+                const tagsHtml = entry.tags?.length 
+                    ? `<div class="mood-tags">${entry.tags.map(t => `<span class="mood-tag" style="pointer-events:none;">${t}</span>`).join('')}</div>`
+                    : '';
+                
+                return `
+                <div class="entry-card" style="animation-delay: ${index * 0.1}s;">
                     <div class="entry-header">
                         <span class="entry-date">${entry.date}</span>
                         <span class="entry-mood">${entry.emoji}</span>
-                        <button class="delete-entry" onclick="deleteEntry(${index})">×</button>
+                        <button class="delete-entry" onclick="deleteEntry(${index})" title="Delete entry">×</button>
                     </div>
+                    ${tagsHtml}
                     <p class="entry-text">${entry.text}</p>
                 </div>
-            `).join('');
+            `}).join('');
         }
 
         // ===== DELETE ENTRY =====
@@ -373,11 +668,71 @@
                 entries.splice(index, 1);
                 localStorage.setItem('moodEntries', JSON.stringify(entries));
                 loadEntries();
+                updateInsights();
             }
         }
 
-        // Load on page open
-        loadEntries();
+        // ===== UPDATE INSIGHTS & STATISTICS =====
+        function updateInsights() {
+            const entries = JSON.parse(localStorage.getItem('moodEntries') || '[]');
+            
+            // Total entries
+            document.getElementById('totalEntries').textContent = entries.length;
+
+            // This week's entries
+            const now = new Date();
+            const weekStart = new Date(now);
+            weekStart.setDate(now.getDate() - now.getDay());
+            weekStart.setHours(0, 0, 0, 0);
+            
+            const thisWeek = entries.filter(e => new Date(e.timestamp) >= weekStart);
+            document.getElementById('weekEntries').textContent = thisWeek.length;
+
+            // Most frequent mood this week
+            if (thisWeek.length > 0) {
+                const moodCounts = {};
+                thisWeek.forEach(e => {
+                    moodCounts[e.emoji] = (moodCounts[e.emoji] || 0) + 1;
+                });
+                const topEmoji = Object.keys(moodCounts).reduce((a, b) => 
+                    moodCounts[a] > moodCounts[b] ? a : b
+                );
+                document.getElementById('topMood').textContent = topEmoji;
+
+                // Weekly vibe summary
+                const vibeMap = {
+                    '😊': 'Good', '😌': 'Calm', '😔': 'Tired',
+                    '😰': 'Anxious', '😣': 'Heavy', '😢': 'Low'
+                };
+                const topMoodName = Object.entries(moodCounts).reduce((a, b) => 
+                    moodCounts[a[0]] > moodCounts[b[0]] ? a : b
+                )[0];
+                document.getElementById('avgMood').textContent = vibeMap[topMoodName] || '—';
+            } else {
+                document.getElementById('topMood').textContent = '—';
+                document.getElementById('avgMood').textContent = '—';
+            }
+
+            // Streak calculation
+            let streak = 0;
+            const today = new Date().toDateString();
+            for (let i = 0; i < 365; i++) {
+                const checkDate = new Date();
+                checkDate.setDate(now.getDate() - i);
+                const dateStr = checkDate.toDateString();
+                const hasEntry = entries.some(e => new Date(e.timestamp).toDateString() === dateStr);
+                if (hasEntry) streak++;
+                else if (i > 0) break; // break if missing a day (but count today if it's the first)
+            }
+            document.getElementById('streakCount').textContent = `${streak} day${streak !== 1 ? 's' : ''} streak`;
+
+            // Welcome message based on streak
+            const welcomeMsg = document.getElementById('welcomeMessage');
+            if (streak === 0) welcomeMsg.textContent = 'Start your journey today — every word matters 💚';
+            else if (streak === 1) welcomeMsg.textContent = 'Great job on your first entry! Keep going ✨';
+            else if (streak >= 7) welcomeMsg.textContent = `Amazing — ${streak} days of showing up for yourself! 🌟`;
+            else welcomeMsg.textContent = `You're doing great — ${streak} days of consistency 💚`;
+        }
 
         // Mobile menu toggle
         const menuToggle = document.getElementById('menuToggle');
@@ -385,6 +740,11 @@
         menuToggle.addEventListener('click', () => {
             navLinks.classList.toggle('active');
         });
+
+        // Initialize on load
+        loadEntries();
+        updateInsights();
     </script>
 </body>
 </html>
+

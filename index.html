@@ -68,25 +68,27 @@
             <a href="index.html#articles">Articles</a>
             <a href="support-wall.html">Support Wall</a>
             <a href="financial-aid.html">Get Support</a>
-            <!-- Search & Filter Section -->
-<div class="search-filter-section">
-    <div class="search-box">
-        <input type="text" id="search-input" placeholder="Search articles..." onkeyup="searchArticles()">
-        <span class="search-icon">🔍</span>
-    </div>
-    
-    <div class="filter-buttons">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="stress">Stress</button>
-        <button class="filter-btn" data-filter="anxiety">Anxiety</button>
-        <button class="filter-btn" data-filter="depression">Depression</button>
-        <button class="filter-btn" data-filter="selfcare">Self Care</button>
-        <button class="filter-btn" data-filter="mentalhealth">Mental Health</button>
-        <button class="filter-btn" data-filter="others">Others</button>
-    </div>
-</div>
-
         </nav>
+<!-- Mental Health Check-In -->
+<section class="checkin-section" id="checkin">
+    <div class="checkin-container">
+        <h2>🌿 How Are You Feeling Today?</h2>
+        <p class="checkin-subtitle">There's no right or wrong — just be honest with yourself 💚</p>
+        
+        <div class="mood-options">
+            <button class="mood-btn" data-mood="calm" data-desc="Calm & steady">😌</button>
+            <button class="mood-btn" data-mood="happy" data-desc="Good & hopeful">😊</button>
+            <button class="mood-btn" data-mood="tired" data-desc="Tired & drained">😔</button>
+            <button class="mood-btn" data-mood="anxious" data-desc="Worried & on edge">😰</button>
+            <button class="mood-btn" data-mood="overwhelmed" data-desc="Too much to handle">😣</button>
+            <button class="mood-btn" data-mood="sad" data-desc="Low & sad">😢</button>
+        </div>
+        
+        <div class="checkin-result" id="checkin-result">
+            <p>Pick a mood above to see a gentle reminder just for you 💚</p>
+        </div>
+    </div>
+</section>
 
         <div class="header-actions">
             <span id="userName" class="user-greeting">Hi, Angelo Sta Lucia</span>
@@ -159,7 +161,7 @@
         </div>
       <div class="article-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto;">
 
-            <div class="article-card" data-category="selfcare" data-title="Signs of Emotional Burnout">
+            <div class="article-card">
                 <img src="download (4).jpg" alt="Signs of Emotional Burnout" class="article-img">
                 <div class="article-content">
                     <span class="article-tag">WELLNESS</span>
@@ -168,7 +170,7 @@
                     <a href="burnout.html" class="read-more">Read More →</a>
                 </div>
             </div>
-            <div class="article-card" data-category="stress" data-title="Understanding Acute Stress">
+            <div class="article-card">
                 <img src="The Pain Stress Connection and What You Can Do.jpg" alt="Understanding Acute Stress" class="article-img">
                 <div class="article-content">
                     <span class="article-tag">STRESS</span>
@@ -177,7 +179,7 @@
                     <a href="acute-stress.html" class="read-more">Read More →</a>
                 </div>
             </div>
-            <div class="article-card" data-category="stress" data-title="Understanding Chronic Stress">
+            <div class="article-card">
                 <img src="Understanding Somatoform Disorders and Finding Support.jpg" alt="Understanding Chronic Stress" class="article-img">
                 <div class="article-content">
                     <span class="article-tag">STRESS</span>
@@ -186,7 +188,7 @@
                     <a href="chronic-stress.html" class="read-more">Read More →</a>
                 </div>
             </div>
-            <div class="article-card" data-category="stress" data-title="Workplace Stress: Causes & Solutions">
+            <div class="article-card">
                 <img src="Stress Warning Signs at Work You Shouldn’t Ignore.jpg" alt="Workplace Stress" class="article-img">
                 <div class="article-content">
                     <span class="article-tag">STRESS</span>
@@ -195,7 +197,7 @@
                     <a href="workplace-stress.html" class="read-more">Read More →</a>
                 </div>
             </div>
-            <div class="article-card" data-category="stress" data-title="Understanding Emotional Stress">
+            <div class="article-card">
                 <img src="Mental Health PNG Transparent, Mental Health Problems Flat Illustration Abstract Characters, Psychological, Health, Character PNG Image For Free Download (1).jpg" alt="Emotional Stress" class="article-img">
                 <div class="article-content">
                     <span class="article-tag">EMOTIONS</span>
@@ -204,7 +206,7 @@
                     <a href="emotional-stress.html" class="read-more">Read More →</a>
                 </div>
             </div>
-            <div class="article-card" data-category="anxiety" data-title="Generalized Anxiety Disorder">
+            <div class="article-card">
                 <img src="Baixar vetor de jovem empurrando a bola de ansiedade gratuitamente.jpg" alt="Generalized Anxiety Disorder" class="article-img">
                 <div class="article-content">
                     <span class="article-tag">ANXIETY</span>
@@ -213,7 +215,7 @@
                     <a href="generalized-anxiety-guide.html" class="read-more">Read More →</a>
                 </div>
             </div>
-            <div class="article-card" data-category="anxiety" data-title="Panic Disorder">
+            <div class="article-card">
                 <img src="panic.jpg" alt="Panic Disorder" class="article-img">
                 <div class="article-content">
                     <span class="article-tag">ANXIETY</span>
@@ -222,7 +224,7 @@
                     <a href="panic-disorder-explained.html" class="read-more">Read More →</a>
                 </div>
             </div>
-            <div class="article-card" data-category="anxiety" data-title="Social Anxiety">
+            <div class="article-card">
                 <img src="not-given.jpg" alt="Social Anxiety" class="article-img">
                 <div class="article-content">
                     <span class="article-tag">ANXIETY</span>
@@ -231,7 +233,7 @@
                     <a href="social-anxiety-insights.html" class="read-more">Read More →</a>
                 </div>
             </div>
-            <div class="article-card" data-category="anxiety" data-title="Understanding Specific Phobias">
+            <div class="article-card">
                 <img src="phobia.jpg" alt="Specific Phobias" class="article-img">
                 <div class="article-content">
                     <span class="article-tag">ANXIETY</span>
@@ -240,7 +242,7 @@
                     <a href="understanding-specific-phobias.html" class="read-more">Read More →</a>
                 </div>
             </div>
-            <div class="article-card" data-category="anxiety" data-title="Separation Anxiety">
+            <div class="article-card">
                 <img src="download (7).jpg" alt="Separation Anxiety" class="article-img">
                 <div class="article-content">
                     <span class="article-tag">ANXIETY</span>
@@ -249,7 +251,7 @@
                     <a href="separation-anxiety-understanding.html" class="read-more">Read More →</a>
                 </div>
             </div>
-            <div class="article-card" data-category="depression" data-title="Major Depressive Disorder">
+            <div class="article-card">
                 <img src= "download (12).jpg" alt="Major Depressive Disorder" class="article-img">
                 <div class="article-content">
                     <span class="article-tag">DEPRESSION</span>
@@ -258,7 +260,7 @@
                     <a href="major-depression.html" class="read-more">Read More →</a>
                 </div>
             </div>
-            <div class="article-card" data-category="depression" data-title="Persistent Depressive Disorder">
+            <div class="article-card">
                 <img src="not-given (1).jpg" alt="Persistent Depressive Disorder" class="article-img">
                 <div class="article-content">
                     <span class="article-tag">DEPRESSION</span>
@@ -267,7 +269,7 @@
                     <a href="persistent-depressive.html" class="read-more">Read More →</a>
                 </div>
             </div>
-            <div class="article-card" data-category="depression" data-title="Perinatal & Postpartum Depression">
+            <div class="article-card">
                 <img src="Anak.jpg" alt="Perinatal & Postpartum Depression" class="article-img">
                 <div class="article-content">
                     <span class="article-tag">DEPRESSION</span>
@@ -276,8 +278,7 @@
                     <a href="postpartum-depression.html" class="read-more">Read More →</a>
                 </div>
             </div>
-            
-            <div class="article-card" data-category="depression" data-title="Seasonal Affective Disorder">
+            <div class="article-card">
                 <img src="download (13).jpg" alt="Seasonal Affective Disorder" class="article-img">
                 <div class="article-content">
                     <span class="article-tag">DEPRESSION</span>
@@ -286,7 +287,7 @@
                     <a href="seasonal-affective.html" class="read-more">Read More →</a>
                 </div>
             </div>
-            <div class="article-card" data-category="depression" data-title="Premenstrual Dysphoric Disorder">
+            <div class="article-card">
                 <img src="What Is Premenstrual Dysphoric Disorder _ PPMD.jpg" alt="Premenstrual Dysphoric Disorder" class="article-img">
                 <div class="article-content">
                     <span class="article-tag">DEPRESSION</span>
@@ -295,7 +296,7 @@
                     <a href="depression-pmdd.html" class="read-more">Read More →</a>
                 </div>
             </div>
-            <div class="article-card" data-category="depression" data-title="Atypical Depression">
+            <div class="article-card">
                 <img src="10 Illnesses and Their Spiritual Causes (And How to Spiritually Diagnose Them).jpg" alt="Atypical Depression" class="article-img">
                 <div class="article-content">
                     <span class="article-tag">DEPRESSION</span>
@@ -304,91 +305,101 @@
                     <a href="atypical-depression.html" class="read-more">Read More →</a>
                 </div>
             </div>
+           <!-- 🧘 SELF-CARE CARD 1 -->
+<div class="article-card">
+    <img src="Selfcare.jpg" alt="What Is Self-Care" class="article-img">
+    <div class="article-content">
+        <span class="article-tag">SELF-CARE</span>
+        <h3>What Is Self-Care?</h3>
+        <p>More than just face masks and bubble baths — it's how you care for yourself every day.</p>
+        <a href="selfcare-what-is.html" class="read-more">Read More →</a>
+    </div>
+</div>
 
-            <!-- 🧘 SELF-CARE CARDS -->
-            <div class="article-card" data-category="selfcare" data-title="What Is Self-Care">
-                <img src="Selfcare.jpg" alt="What Is Self-Care" class="article-img">
-                <div class="article-content">
-                    <span class="article-tag">SELF-CARE</span>
-                    <h3>What Is Self-Care?</h3>
-                    <p>More than just face masks and bubble baths — it's how you care for yourself every day.</p>
-                    <a href="selfcare-what-is.html" class="read-more">Read More →</a>
-                </div>
-            </div>
-            <div class="article-card" data-category="selfcare" data-title="Physical Self-Care">
-                <img src="physical selfcare.jpg" alt="Physical Self-Care" class="article-img">
-                <div class="article-content">
-                    <span class="article-tag">SELF-CARE</span>
-                    <h3>Physical Self-Care</h3>
-                    <p>Sleep, food, movement — small daily choices that keep your body strong and rested.</p>
-                    <a href="selfcare-physical.html" class="read-more">Read More →</a>
-                </div>
-            </div>
-            <div class="article-card" data-category="selfcare" data-title="Emotional Self-Care">
-                <img src="download (14).jpg" alt="Emotional Self-Care" class="article-img">
-                <div class="article-content">
-                    <span class="article-tag">SELF-CARE</span>
-                    <h3>Emotional Self-Care</h3>
-                    <p>Allowing your feelings, setting boundaries, and being kind to yourself.</p>
-                    <a href="selfcare-emotional.html" class="read-more">Read More →</a>
-                </div>
-            </div>
-            <div class="article-card" data-category="selfcare" data-title="Mental Self-Care">
-                <img src="✨ Create Your Perfect Self-Care Ritual ✨.jpg" alt="Mental Self-Care" class="article-img">
-                <div class="article-content">
-                    <span class="article-tag">SELF-CARE</span>
-                    <h3>Mental Self-Care</h3>
-                    <p>Calming your mind, protecting your peace, and giving your thoughts a gentle rest.</p>
-                    <a href="selfcare-mental.html" class="read-more">Read More →</a>
-                </div>
-            </div>
+<!-- 💪 SELF-CARE CARD 2 -->
+<div class="article-card">
+    <img src="physical selfcare.jpg" alt="Physical Self-Care" class="article-img">
+    <div class="article-content">
+        <span class="article-tag">SELF-CARE</span>
+        <h3>Physical Self-Care</h3>
+        <p>Sleep, food, movement — small daily choices that keep your body strong and rested.</p>
+        <a href="selfcare-physical.html" class="read-more">Read More →</a>
+    </div>
+</div>
 
-            <!-- 📚 MENTAL HEALTH CARDS -->
-            <div class="article-card" data-category="mentalhealth" data-title="What Is Mental Health">
-                <img src="Mental Health.jpg" alt="What Is Mental Health" class="article-img">
-                <div class="article-content">
-                    <span class="article-tag">MENTAL HEALTH</span>
-                    <h3>What Is Mental Health?</h3>
-                    <p>It's about how we think, feel, and act — it matters every day.</p>
-                    <a href="mentalhealth-what-is.html" class="read-more">Read More →</a>
-                </div>
-            </div>
-            <div class="article-card" data-category="mentalhealth" data-title="Anxiety">
-                <img src="download (15).jpg" alt="Anxiety" class="article-img">
-                <div class="article-content">
-                    <span class="article-tag">MENTAL HEALTH</span>
-                    <h3>Anxiety</h3>
-                    <p>More than normal worry — intense fear that affects daily life.</p>
-                    <a href="anxiety-overview.html" class="read-more">Read More →</a>
-                </div>
-            </div>
-            <div class="article-card" data-category="mentalhealth" data-title="Depression">
-                <img src="dep.jpg" alt="Depression" class="article-img">
-                <div class="article-content">
-                    <span class="article-tag">MENTAL HEALTH</span>
-                    <h3>Depression</h3>
-                    <p>More than sadness — persistent low mood that can improve with help.</p>
-                    <a href="depression-overview.html" class="read-more">Read More →</a>
-                </div>
-            </div>
-            <div class="article-card" data-category="mentalhealth" data-title="Trauma">
-                <img src="trauma.jpg" alt="Trauma" class="article-img">
-                <div class="article-content">
-                    <span class="article-tag">MENTAL HEALTH</span>
-                    <h3>Trauma</h3>
-                    <p>How difficult past events can affect us — and how we can heal.</p>
-                    <a href="trauma-overview.html" class="read-more">Read More →</a>
-                </div>
-            </div>
+<!-- 🧠 SELF-CARE CARD 3 -->
+<div class="article-card">
+    <img src="download (14).jpg" alt="Emotional Self-Care" class="article-img">
+    <div class="article-content">
+        <span class="article-tag">SELF-CARE</span>
+        <h3>Emotional Self-Care</h3>
+        <p>Allowing your feelings, setting boundaries, and being kind to yourself.</p>
+        <a href="selfcare-emotional.html" class="read-more">Read More →</a>
+    </div>
+</div>
+
+<!-- 🌿 SELF-CARE CARD 4 -->
+<div class="article-card">
+    <img src="✨ Create Your Perfect Self-Care Ritual ✨.jpg" alt="Mental Self-Care" class="article-img">
+    <div class="article-content">
+        <span class="article-tag">SELF-CARE</span>
+        <h3>Mental Self-Care</h3>
+        <p>Calming your mind, protecting your peace, and giving your thoughts a gentle rest.</p>
+        <a href="selfcare-mental.html" class="read-more">Read More →</a>
+    </div>
+</div>
+<div class="article-card">
+    <img src="Mental Health.jpg" alt="What Is Mental Health" class="article-img">
+    <div class="article-content">
+        <span class="article-tag">MENTAL HEALTH</span>
+        <h3>What Is Mental Health?</h3>
+        <p>It's about how we think, feel, and act — it matters every day.</p>
+        <a href="mentalhealth-what-is.html" class="read-more">Read More →</a>
+    </div>
+</div>
+
+<div class="article-card">
+    <img src="download (15).jpg" alt="Anxiety" class="article-img">
+    <div class="article-content">
+        <span class="article-tag">MENTAL HEALTH</span>
+        <h3>Anxiety</h3>
+        <p>More than normal worry — intense fear that affects daily life.</p>
+        <a href="anxiety-overview.html" class="read-more">Read More →</a>
+    </div>
+</div>
+
+<div class="article-card">
+    <img src="dep.jpg" alt="Depression" class="article-img">
+    <div class="article-content">
+        <span class="article-tag">MENTAL HEALTH</span>
+        <h3>Depression</h3>
+        <p>More than sadness — persistent low mood that can improve with help.</p>
+        <a href="depression-overview.html" class="read-more">Read More →</a>
+    </div>
+</div>
+
+<div class="article-card">
+    <img src="trauma.jpg" alt="Trauma" class="article-img">
+    <div class="article-content">
+        <span class="article-tag">MENTAL HEALTH</span>
+        <h3>Trauma</h3>
+        <p>How difficult past events can affect us — and how we can heal.</p>
+        <a href="trauma-overview.html" class="read-more">Read More →</a>
+    </div>
+</div>
+
         </div>
-      </section>
+    </section>
 
- <div class="affirmation-section">
+  <div class="affirmation-section">
     <div class="affirmation-card">
         <span class="affirmation-icon">🌸</span>
         <h2 id="message-heading">Daily Affirmation</h2>
         <p id="message-text">"You are enough, just as you are. Your best is enough, and you are loved."</p>
        <button class="new-affirmation-btn" id="myNewMessageBtn">🔄 New Message</button>
+
+
+
     </div>
 </div>
 
@@ -425,13 +436,14 @@
             <div class="footer-brand">
                 <p class="footer-title">GENTLE PRIORITY</p>
                 <p>A safe space for your mental health journey. 💚</p><br>
-                
+              
                 <h4>Connect</h4>
                 <div class="social-links">
                     <a href="https://www.facebook.com/share/g/1FDhzdgh2X/" target="_blank" rel="noopener">📘 Facebook</a>
                     <a href="https://www.instagram.com/stalu_cia?vrfl=dmdjY3VxeDAyYjh3" target="_blank" rel="noopener">📷 Instagram</a>
                 </div>
-            </div>
+          
+    
         </div>
 
         <div class="footer-bottom">
@@ -490,61 +502,60 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 
 <script>
-    // ===== FEEDBACK FORM WITH FIREBASE =====
-    const form = document.getElementById('feedbackForm');
-    const status = document.getElementById('feedbackStatus');
+        // ===== FEEDBACK FORM WITH FIREBASE =====
+        const form = document.getElementById('feedbackForm');
+        const status = document.getElementById('feedbackStatus');
 
-    form.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const message = document.getElementById('message').value.trim();
-        
-        status.textContent = '';
-        status.className = '';
-        
-        if (!name || !email || !message) {
-            status.textContent = "⚠️ Please fill in all fields.";
-            status.className = "status-warning";
-            return;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            status.textContent = "⚠️ Please enter a valid email address.";
-            status.className = "status-warning";
-            return;
-        }
-        
-        try {
-            status.textContent = "⏳ Sending...";
-            status.className = "";
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
             
-            const { collection, addDoc } = await import("https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js");
-            await addDoc(collection(window.db, "messages"), {
-                name: name,
-                email: email,
-                message: message,
-                timestamp: new Date()
-            });
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
             
-            status.textContent = "✅ Message sent successfully! Thank you 💚";
-            status.className = "status-success";
-            form.reset();
-            
-        } catch (error) {
-            console.error("Error:", error);
-            status.textContent = "❌ Something went wrong. Please try again later.";
-            status.className = "status-warning";
-        }
-        
-        setTimeout(() => {
             status.textContent = '';
             status.className = '';
-        }, 6000);
-    });
-</script>
-
-<script>
+            
+            if (!name || !email || !message) {
+                status.textContent = "⚠️ Please fill in all fields.";
+                status.className = "status-warning";
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                status.textContent = "⚠️ Please enter a valid email address.";
+                status.className = "status-warning";
+                return;
+            }
+            
+            try {
+                status.textContent = "⏳ Sending...";
+                status.className = "";
+                
+                const { collection, addDoc } = await import("https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js");
+                await addDoc(collection(window.db, "messages"), {
+                    name: name,
+                    email: email,
+                    message: message,
+                    timestamp: new Date()
+                });
+                
+                status.textContent = "✅ Message sent successfully! Thank you 💚";
+                status.className = "status-success";
+                form.reset();
+                
+            } catch (error) {
+                console.error("Error:", error);
+                status.textContent = "❌ Something went wrong. Please try again later.";
+                status.className = "status-warning";
+            }
+            
+            setTimeout(() => {
+                status.textContent = '';
+                status.className = '';
+            }, 6000);
+        });
+    </script>
+    <script>
 // Show user name & logout button when logged in
 firebase.auth().onAuthStateChanged(function(user) {
     const logoutBtn = document.getElementById('logoutBtn');
@@ -575,40 +586,29 @@ document.addEventListener('click', function(e) {
     }
 });
 </script>
-
 <script>
-// ===== ARTICLE SEARCH & FILTER =====
-document.addEventListener('DOMContentLoaded', function() {
-    const articles = document.querySelectorAll('.article-card');
-    const filterBtns = document.querySelectorAll('.filter-btn');
+// ===== MOOD CHECK-IN =====
+const moodMessages = {
+    calm: "That's wonderful! 🌿 Keep nurturing yourself — rest, breathe, and enjoy this moment. You're doing great.",
+    happy: "I'm so glad for you! ✨ Hold onto this feeling — you deserve joy and light. Share it gently with someone today.",
+    tired: "It's okay to feel tired. 🫂 Your battery simply needs recharging. Rest is not lazy — it's necessary. Go easy on yourself today.",
+    anxious: "Take a deep breath with me. 💛 Inhale... and exhale. You are safe in this moment. One thing at a time. You don't have to carry it all right now.",
+    overwhelmed: "Everything can feel too heavy sometimes. 🌱 Take one tiny step — just one. It doesn't have to be perfect. You are enough, even on the hard days.",
+    sad: "It's okay not to be okay. 💙 Your feelings are real and valid. Cry if you need to. This feeling won't last forever — brighter days are ahead."
+};
 
-    window.searchArticles = function() {
-        const searchInput = document.getElementById('search-input');
-        const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
-        const activeFilterEl = document.querySelector('.filter-btn.active');
-        const activeFilter = activeFilterEl ? activeFilterEl.dataset.filter : 'all';
-        
-        articles.forEach(card => {
-            const title = card.dataset.title ? card.dataset.title.toLowerCase() : '';
-            const category = card.dataset.category;
-            const matchesSearch = title.includes(searchTerm);
-            const matchesFilter = activeFilter === 'all' || category === activeFilter;
-            
-            if (matchesSearch && matchesFilter) {
-                card.classList.remove('hidden');
-            } else {
-                card.classList.add('hidden');
-            }
-        });
-    };
+const moodBtns = document.querySelectorAll('.mood-btn');
+const resultBox = document.getElementById('checkin-result');
 
-    // Filter buttons
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            searchArticles();
-        });
+moodBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        // Remove previous selection
+        moodBtns.forEach(b => b.classList.remove('selected'));
+        // Highlight selected
+        btn.classList.add('selected');
+        // Show message
+        const mood = btn.dataset.mood;
+        resultBox.innerHTML = `<p>${moodMessages[mood]}</p>`;
     });
 });
 </script>
